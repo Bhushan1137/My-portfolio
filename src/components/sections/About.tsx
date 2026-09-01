@@ -1,6 +1,7 @@
-import { motion } from 'framer-motion';
+import { useRef, useEffect, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 import { User, GraduationCap, Award, MapPin, Briefcase, Code2, Sparkles } from 'lucide-react';
-import { Card, CardContent } from '../ui/Card';
 
 const educationList = [
   {
@@ -29,21 +30,72 @@ const certificationsList = [
   {
     title: 'MERN Stack Development',
     issuer: 'Crush IT Techno',
-    details: 'Specialized in React.js for frontend building dynamic user interfaces, Node.js for server-side logic, and MongoDB database management integration.',
+    details:
+      'Specialized in React.js for frontend building dynamic user interfaces, Node.js for server-side logic, and MongoDB database management integration.',
   },
   {
     title: 'C, C++ and JAVA Certification',
     issuer: 'IIT Bombay (Spoken Tutorial Program)',
-    details: 'Completed comprehensive programming certification conducted by IIT Bombay covering strong computer science fundamentals and language implementations.',
+    details:
+      'Completed comprehensive programming certification conducted by IIT Bombay covering strong computer science fundamentals and language implementations.',
   },
 ];
 
+const stats = [
+  { label: 'Experience', value: '1.5+', suffix: 'Year', icon: Briefcase, color: 'from-indigo-600 to-violet-600' },
+  { label: 'Live & Projects', value: '5+', suffix: 'Apps', icon: Code2, color: 'from-purple-600 to-pink-600' },
+  { label: 'Highest Education', value: 'MCA', suffix: 'Degree', icon: GraduationCap, color: 'from-pink-600 to-rose-600' },
+  { label: 'Location', value: 'Indore', suffix: 'IN', icon: MapPin, color: 'from-emerald-600 to-teal-600' },
+];
+
+const staggerContainer: Variants = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { staggerChildren: 0.1 } },
+};
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0, 0, 0.2, 1] } },
+};
+
+function AnimatedCounter({ value, suffix }: { value: string; suffix: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true });
+  const [displayed, setDisplayed] = useState(value);
+
+  useEffect(() => {
+    if (!isInView) return;
+    const num = parseInt(value);
+    if (isNaN(num)) {
+      setDisplayed(value);
+      return;
+    }
+    let current = 0;
+    const duration = 1200;
+    const step = duration / num;
+    const timer = setInterval(() => {
+      current++;
+      setDisplayed(`${current}+`);
+      if (current >= num) {
+        clearInterval(timer);
+        setDisplayed(value);
+      }
+    }, step);
+    return () => clearInterval(timer);
+  }, [isInView, value]);
+
+  return (
+    <div ref={ref}>
+      <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-foreground">{displayed}</span>
+      <span className="text-sm font-bold text-slate-500 dark:text-muted-foreground ml-1">{suffix}</span>
+    </div>
+  );
+}
+
 export function About() {
   return (
-    <section id="about" className="py-20 sm:py-24 lg:py-32 relative overflow-hidden bg-background">
+    <section id="about" className="py-24 sm:py-28 lg:py-36 relative overflow-hidden section-container">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -51,160 +103,127 @@ export function About() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider mb-4">
-            <User className="w-3.5 h-3.5" />
+          <div className="section-badge mx-auto mb-4">
+            <User className="w-3.5 h-3.5 text-indigo-600 dark:text-primary" />
             <span>Profile Background</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+          <h2 className="section-title mb-4 text-slate-900 dark:text-foreground">
             About <span className="gradient-text">Me</span>
           </h2>
-          <div className="w-20 h-1.5 bg-primary rounded-full mx-auto"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full mx-auto" />
         </motion.div>
 
-        {/* Bio & Stats Grid */}
         <div className="max-w-5xl mx-auto space-y-12">
-
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <Card className="glass-panel border-border/60 shadow-lg">
-              <CardContent className="p-6 sm:p-10">
-                <div className="flex items-center space-x-3 mb-6">
-                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
-                    <Sparkles className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold">Career Summary</h3>
+            <div className="glass-panel rounded-2xl p-6 sm:p-10 glow-card border-slate-200 dark:border-border/40">
+              <div className="flex items-center space-x-3 mb-6">
+                <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:bg-primary/10 dark:text-primary shadow-xs">
+                  <Sparkles className="w-6 h-6" />
                 </div>
-                <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-4">
-                  Full Stack Developer with <strong>1+ year of experience</strong> in developing responsive and scalable web applications using <strong>React.js, Next.js, TypeScript, Node.js, and MongoDB</strong>.
-                </p>
-                <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-                  Experienced in building production-ready front-end applications, integrating REST APIs and CMS platforms (such as <strong>Strapi</strong>), and optimizing application performance with AWS S3 and CloudFront CDN asset delivery. Proficient in Git, Firebase, Material UI, and modern JavaScript technologies with a strong commitment to clean code and continuous learning.
-                </p>
-              </CardContent>
-            </Card>
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-foreground">Career Summary</h3>
+              </div>
+              <p className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground leading-relaxed mb-4 font-normal">
+                Full Stack Developer with <strong className="text-slate-900 dark:text-foreground font-semibold">1.5+ year of experience</strong> in
+                developing responsive and scalable web applications using{' '}
+                <strong className="text-slate-900 dark:text-foreground font-semibold">React.js, Next.js 14, TypeScript, Node.js, and MongoDB</strong>.
+              </p>
+              <p className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground leading-relaxed font-normal">
+                Experienced in building production-ready front-end applications, integrating REST APIs and CMS
+                platforms (such as <strong className="text-slate-900 dark:text-foreground font-semibold">Strapi</strong>), and optimizing application
+                performance with AWS S3 and CloudFront CDN asset delivery. Proficient in Git, Firebase, Material UI,
+                and modern JavaScript technologies with a strong commitment to clean code and continuous learning.
+              </p>
+            </div>
           </motion.div>
 
-          {/* Quick Stats Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              { label: 'Experience', value: '1+ Year', icon: Briefcase, color: 'text-indigo-500' },
-              { label: 'Live & Projects', value: '4+ Apps', icon: Code2, color: 'text-purple-500' },
-              { label: 'Highest Education', value: 'MCA Degree', icon: GraduationCap, color: 'text-pink-500' },
-              { label: 'Location', value: 'Indore, IN', icon: MapPin, color: 'text-emerald-500' },
-            ].map((stat, idx) => {
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="grid grid-cols-2 md:grid-cols-4 gap-4"
+          >
+            {stats.map((stat, idx) => {
               const Icon = stat.icon;
               return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.1 }}
-                >
-                  <Card className="glass-panel text-center p-5 border-border/50 hover:border-primary/40 transition-all hover:-translate-y-1">
-                    <CardContent className="p-0">
-                      <Icon className={`w-6 h-6 mx-auto mb-2 ${stat.color}`} />
-                      <div className="text-xl sm:text-2xl font-extrabold text-foreground mb-0.5">
-                        {stat.value}
-                      </div>
-                      <div className="text-xs font-semibold text-muted-foreground">
-                        {stat.label}
-                      </div>
-                    </CardContent>
-                  </Card>
+                <motion.div key={idx} variants={fadeUp}>
+                  <div className="glass-panel rounded-2xl p-5 text-center glow-card group border-slate-200 dark:border-border/40">
+                    <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform shadow-md shadow-indigo-500/20`}>
+                      <Icon className="w-5 h-5 text-white" />
+                    </div>
+                    <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                    <div className="text-xs font-bold text-slate-600 dark:text-muted-foreground mt-1">{stat.label}</div>
+                  </div>
                 </motion.div>
               );
             })}
-          </div>
+          </motion.div>
 
-          {/* Education & Certifications Side-by-Side */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-            {/* Education Card */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.6 }}
             >
-              <Card className="glass-panel h-full border-border/60 shadow-lg">
-                <CardContent className="p-6 sm:p-8">
-                  <div className="flex items-center space-x-3 mb-6 pb-4 border-b border-border/40">
-                    <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-500">
-                      <GraduationCap className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold">Education</h3>
-                      <p className="text-xs text-muted-foreground">Academic qualifications</p>
-                    </div>
+              <div className="glass-panel rounded-2xl p-6 sm:p-8 h-full glow-card border-slate-200 dark:border-border/40">
+                <div className="flex items-center space-x-3 mb-6 pb-4 border-b border-slate-200 dark:border-border/40">
+                  <div className="p-2.5 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 shadow-md">
+                    <GraduationCap className="w-5 h-5 text-white" />
                   </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-foreground">Education</h3>
+                    <p className="text-xs text-slate-500 dark:text-muted-foreground">Academic qualifications</p>
+                  </div>
+                </div>
 
-                  <div className="space-y-6">
-                    {educationList.map((edu, index) => (
-                      <div key={index} className="relative pl-6 border-l-2 border-primary/30 last:border-l-2">
-                        <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-primary"></div>
-                        <div className="flex justify-between items-start mb-1">
-                          <h4 className="font-bold text-sm sm:text-base text-foreground">
-                            {edu.degree}
-                          </h4>
-                        </div>
-                        <p className="text-xs sm:text-sm font-medium text-muted-foreground">
-                          {edu.institution}
-                        </p>
-                        <span className="text-[11px] font-semibold text-muted-foreground/80">
-                          {edu.period}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                <div className="space-y-6">
+                  {educationList.map((edu, index) => (
+                    <div key={index} className="relative pl-6 border-l-2 border-indigo-300 dark:border-primary/30">
+                      <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 shadow-md shadow-indigo-500/30" />
+                      <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-foreground">{edu.degree}</h4>
+                      <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-muted-foreground">{edu.institution}</p>
+                      <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-muted-foreground/70">{edu.period}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </motion.div>
 
-            {/* Certifications Card */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.6 }}
             >
-              <Card className="glass-panel h-full border-border/60 shadow-lg">
-                <CardContent className="p-6 sm:p-8">
-                  <div className="flex items-center space-x-3 mb-6 pb-4 border-b border-border/40">
-                    <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-500">
-                      <Award className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold">Certifications</h3>
-                      <p className="text-xs text-muted-foreground">Professional development</p>
-                    </div>
+              <div className="glass-panel rounded-2xl p-6 sm:p-8 h-full glow-card border-slate-200 dark:border-border/40">
+                <div className="flex items-center space-x-3 mb-6 pb-4 border-b border-slate-200 dark:border-border/40">
+                  <div className="p-2.5 rounded-xl bg-gradient-to-br from-purple-600 to-pink-600 shadow-md">
+                    <Award className="w-5 h-5 text-white" />
                   </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-foreground">Certifications</h3>
+                    <p className="text-xs text-slate-500 dark:text-muted-foreground">Professional development</p>
+                  </div>
+                </div>
 
-                  <div className="space-y-6">
-                    {certificationsList.map((cert, index) => (
-                      <div key={index} className="p-4 rounded-xl bg-secondary/50 border border-border/40">
-                        <span className="text-xs font-bold text-primary block mb-1">
-                          {cert.issuer}
-                        </span>
-                        <h4 className="font-bold text-base text-foreground mb-2">
-                          {cert.title}
-                        </h4>
-                        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                          {cert.details}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                <div className="space-y-5">
+                  {certificationsList.map((cert, index) => (
+                    <div key={index} className="p-4 rounded-xl bg-slate-50 dark:bg-secondary/30 border border-slate-200 dark:border-border/30 hover:border-indigo-400 dark:hover:border-primary/30 transition-colors shadow-xs">
+                      <span className="text-xs font-bold text-indigo-600 dark:text-primary block mb-1">{cert.issuer}</span>
+                      <h4 className="font-bold text-base text-slate-900 dark:text-foreground mb-2">{cert.title}</h4>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-muted-foreground leading-relaxed font-normal">{cert.details}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </motion.div>
-
           </div>
-
         </div>
       </div>
     </section>

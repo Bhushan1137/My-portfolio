@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { Briefcase, Calendar, MapPin, Building2, CheckCircle2 } from 'lucide-react';
-import { Card, CardContent } from '../ui/Card';
 
 const experiences = [
   {
@@ -10,14 +9,15 @@ const experiences = [
     period: 'Sep 2025 – Present',
     type: 'Full-time',
     description: [
-      'Develop and maintain production-grade web applications using React.js, Next.js, TypeScript, JavaScript (ES6+), and Tailwind CSS with reusable component design.',
-      'Integrating Strapi CMS for client applications handling dynamic content, API data fetching, and content modeling.',
+      'Develop and maintain production-grade web applications and AI platforms using React.js, Next.js 14, TypeScript, JavaScript (ES6+), and Tailwind CSS with reusable component design.',
+      'Architected marketing website for DuoChat (multi-channel AI automation platform) supporting 15 languages (i18n & RTL) and MDX content pipelines.',
+      'Integrating Strapi CMS for enterprise client applications (Gynoveda) handling dynamic content, API data fetching, and content modeling.',
       'Contribute to both frontend and backend development including REST API integration, authentication workflows, and server endpoints.',
       'Optimize application performance through code splitting, lazy loading, image optimization, caching strategies, and Core Web Vitals improvements.',
       'Manage static assets and CDN deployments using AWS services such as S3 and CloudFront.',
       'Collaborate using Git/GitHub in an Agile environment with continuous code reviews, feature development, and bug fixes.',
     ],
-    tech: ['React.js', 'Next.js', 'TypeScript', 'Strapi CMS', 'Tailwind CSS', 'AWS S3', 'CloudFront', 'Node.js', 'REST APIs', 'Git'],
+    tech: ['Next.js 14', 'React.js', 'TypeScript', 'Strapi CMS', 'Tailwind CSS', 'AWS S3', 'CloudFront', 'React Query', 'HeroUI', 'i18n', 'Node.js', 'REST APIs', 'Git'],
   },
   {
     role: 'React JS Developer Intern',
@@ -38,8 +38,9 @@ const experiences = [
 
 export function Experience() {
   return (
-    <section id="experience" className="py-20 sm:py-24 lg:py-32 relative overflow-hidden bg-muted/20">
+    <section id="experience" className="py-24 sm:py-28 lg:py-36 relative overflow-hidden section-container">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -47,87 +48,96 @@ export function Experience() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider mb-4">
-            <Briefcase className="w-3.5 h-3.5" />
+          <div className="section-badge mx-auto mb-4">
+            <Briefcase className="w-3.5 h-3.5 text-indigo-600 dark:text-primary" />
             <span>Career Path</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+          <h2 className="section-title mb-4 text-slate-900 dark:text-foreground">
             Work <span className="gradient-text">Experience</span>
           </h2>
-          <div className="w-20 h-1.5 bg-primary rounded-full mx-auto mb-4"></div>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg">
+          <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full mx-auto mb-4" />
+          <p className="section-description">
             Hands-on professional engineering experience delivering production web applications and CMS-backed scalable platforms.
           </p>
         </motion.div>
 
         <div className="max-w-4xl mx-auto relative">
-          {/* Vertical Timeline Bar */}
-          <div className="hidden md:block absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary/80 via-primary/30 to-transparent"></div>
+          {/* Glowing timeline bar */}
+          <div className="hidden md:block absolute left-8 top-0 bottom-0 w-0.5">
+            <div className="w-full h-full bg-gradient-to-b from-indigo-500 via-purple-500 to-transparent" />
+            <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-indigo-500/40 to-transparent blur-xs" />
+          </div>
 
           <div className="space-y-8">
             {experiences.map((exp, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.2 }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
                 className="relative pl-0 md:pl-16"
               >
-                {/* Timeline Icon Node */}
-                <div className="hidden md:flex absolute left-5 top-6 transform -translate-x-1/2 w-7 h-7 rounded-full bg-primary text-primary-foreground items-center justify-center ring-4 ring-background shadow-md">
-                  <Briefcase className="w-3.5 h-3.5" />
+                {/* Timeline node */}
+                <div className="hidden md:flex absolute left-8 top-6 -translate-x-1/2 w-8 h-8 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 items-center justify-center ring-4 ring-white dark:ring-background shadow-md shadow-indigo-500/30">
+                  <Briefcase className="w-4 h-4 text-white" />
                 </div>
 
-                <Card className="glass-panel border border-border/50 hover:border-primary/40 transition-all duration-300 hover:shadow-xl">
-                  <CardContent className="p-6 sm:p-8">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-4 border-b border-border/40">
+                {/* Experience card */}
+                <div className="glass-panel rounded-2xl overflow-hidden glow-card group border-slate-200 dark:border-border/40">
+                  {/* Gradient top border */}
+                  <div className="h-1 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600" />
+
+                  <div className="p-6 sm:p-8">
+                    {/* Header */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-200 dark:border-border/30">
                       <div>
-                        <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-primary/10 text-primary mb-2">
+                        <span className="inline-block text-[11px] font-bold px-3 py-1 rounded-md bg-indigo-50 dark:bg-primary/15 text-indigo-700 dark:text-primary border border-indigo-200/80 dark:border-transparent uppercase tracking-wider mb-2">
                           {exp.type}
                         </span>
-                        <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+                        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-foreground group-hover:text-indigo-600 dark:group-hover:text-primary transition-colors">
                           {exp.role}
                         </h3>
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground mt-1">
-                          <span className="flex items-center font-medium text-foreground">
-                            <Building2 className="w-4 h-4 mr-1 text-primary" />
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 dark:text-muted-foreground mt-1.5">
+                          <span className="flex items-center font-semibold text-slate-800 dark:text-foreground/80">
+                            <Building2 className="w-4 h-4 mr-1.5 text-indigo-600 dark:text-primary" />
                             {exp.company}
                           </span>
-                          <span className="flex items-center">
-                            <MapPin className="w-3.5 h-3.5 mr-1" />
+                          <span className="flex items-center font-medium">
+                            <MapPin className="w-3.5 h-3.5 mr-1 text-slate-500 dark:text-muted-foreground" />
                             {exp.location}
                           </span>
                         </div>
                       </div>
-
-                      <div className="flex items-center text-sm font-medium text-primary bg-accent px-3 py-1.5 rounded-lg border border-accent/60 self-start sm:self-auto">
-                        <Calendar className="w-4 h-4 mr-1.5" />
+                      <div className="flex items-center text-xs font-mono font-bold text-indigo-700 dark:text-primary bg-indigo-50 dark:bg-primary/10 px-3.5 py-2 rounded-xl border border-indigo-200/80 dark:border-primary/20 self-start sm:self-auto shadow-xs">
+                        <Calendar className="w-3.5 h-3.5 mr-1.5" />
                         {exp.period}
                       </div>
                     </div>
 
-                    <ul className="space-y-2.5 mb-6 text-sm sm:text-base text-muted-foreground">
+                    {/* Responsibilities */}
+                    <ul className="space-y-2.5 mb-6 text-sm sm:text-base text-slate-600 dark:text-muted-foreground">
                       {exp.description.map((point, pIdx) => (
                         <li key={pIdx} className="flex items-start">
-                          <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mr-2.5 mt-1" />
-                          <span>{point}</span>
+                          <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-electric-cyan shrink-0 mr-2.5 mt-0.5" />
+                          <span className="leading-relaxed font-normal">{point}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <div className="flex flex-wrap gap-2 pt-2 border-t border-border/30">
+                    {/* Tech tags */}
+                    <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-200 dark:border-border/20">
                       {exp.tech.map((t, tIdx) => (
                         <span
                           key={tIdx}
-                          className="px-2.5 py-1 text-xs font-medium rounded-full bg-secondary text-secondary-foreground"
+                          className="px-2.5 py-1 text-[11px] font-mono font-semibold rounded-lg bg-slate-100 dark:bg-secondary/50 text-slate-700 dark:text-muted-foreground hover:text-indigo-600 dark:hover:text-foreground hover:bg-indigo-50 dark:hover:bg-primary/15 border border-slate-200 dark:border-border/30 hover:border-indigo-300 transition-all cursor-default shadow-xs"
                         >
                           {t}
                         </span>
                       ))}
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               </motion.div>
             ))}
           </div>

@@ -1,106 +1,93 @@
 import { motion } from 'framer-motion';
 import { Wrench, Layout, Server, Database, Terminal, Lightbulb } from 'lucide-react';
-import { Card, CardContent } from '../ui/Card';
 
 const skillCategories = [
   {
     title: 'Frontend Development',
     icon: Layout,
-    color: 'text-indigo-500',
-    bgColor: 'bg-indigo-500/10',
+    gradient: 'from-indigo-600 to-violet-600',
     skills: [
-      'HTML5',
-      'CSS3',
-      'JavaScript (ES6+)',
-      'TypeScript',
       'React.js',
-      'Next.js',
+      'Next.js 14',
+      'TypeScript',
+      'JavaScript (ES6+)',
       'Tailwind CSS',
+      'HeroUI',
       'Material UI',
-      'Bootstrap',
+      'Framer Motion',
+      'GSAP',
+      'HTML5 / CSS3',
     ],
   },
   {
-    title: 'Backend Development',
+    title: 'Backend & Data Pipelines',
     icon: Server,
-    color: 'text-purple-500',
-    bgColor: 'bg-purple-500/10',
+    gradient: 'from-purple-600 to-pink-600',
     skills: [
       'Node.js',
       'Express.js',
       'REST APIs',
+      'React Query',
       'SSR / SSG / ISR',
-      'Authentication (Auth/JWT)',
-      'Socket.IO / WebSockets',
+      'i18n & RTL',
+      'MDX & Contentlayer2',
+      'Socket.IO',
+      'Auth / JWT',
     ],
   },
   {
-    title: 'Database & Cloud',
+    title: 'Database & Cloud Ecosystem',
     icon: Database,
-    color: 'text-pink-500',
-    bgColor: 'bg-pink-500/10',
+    gradient: 'from-pink-600 to-rose-600',
     skills: [
       'MongoDB',
       'Firebase (Auth & Firestore)',
       'AWS S3',
       'AWS CloudFront CDN',
+      'Vercel',
     ],
   },
   {
     title: 'Tools & CMS Platforms',
     icon: Terminal,
-    color: 'text-emerald-500',
-    bgColor: 'bg-emerald-500/10',
+    gradient: 'from-emerald-600 to-teal-600',
     skills: [
-      'Strapi (CMS)',
-      'Git',
-      'GitHub',
+      'Strapi CMS',
+      'Git & GitHub',
       'Postman',
-      'Vercel',
+      'Core Web Vitals',
+      'Programmatic SEO',
     ],
   },
   {
     title: 'Professional & Soft Skills',
     icon: Lightbulb,
-    color: 'text-amber-500',
-    bgColor: 'bg-amber-500/10',
+    gradient: 'from-amber-600 to-orange-600',
     skills: [
       'Quick Learner',
       'Analytical Thinking',
-      'Agile / Scrum Development',
+      'Agile / Scrum Sprints',
       'Continuous Learning',
-      'Adaptability & Teamwork',
+      'Team Collaboration',
     ],
   },
 ];
 
 export function Skills() {
-  const containerVariants = {
+  const staggerContainer = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
+    show: { opacity: 1, transition: { staggerChildren: 0.1 } },
   };
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-      },
-    },
+  const fadeUp = {
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
   return (
-    <section id="skills" className="py-20 sm:py-24 lg:py-32 bg-muted/20 relative overflow-hidden">
+    <section id="skills" className="py-24 sm:py-28 lg:py-36 relative overflow-hidden section-container">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -108,40 +95,41 @@ export function Skills() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider mb-4">
-            <Wrench className="w-3.5 h-3.5" />
+          <div className="section-badge mx-auto mb-4">
+            <Wrench className="w-3.5 h-3.5 text-indigo-600 dark:text-primary" />
             <span>Core Competencies</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+          <h2 className="section-title mb-4 text-slate-900 dark:text-foreground">
             Technical <span className="gradient-text">Skills</span> & Tools
           </h2>
-          <div className="w-20 h-1.5 bg-primary rounded-full mx-auto mb-4"></div>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg">
+          <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full mx-auto mb-4" />
+          <p className="section-description">
             Technologies, frameworks, and methodologies I leverage daily to build high-performance web applications.
           </p>
         </motion.div>
 
-        {/* Categories Grid */}
+        {/* Skills Grid */}
         <motion.div
-          variants={containerVariants}
+          variants={staggerContainer}
           initial="hidden"
-          whileInView="visible"
+          whileInView="show"
           viewport={{ once: true }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
         >
           {skillCategories.map((category, index) => {
             const Icon = category.icon;
             return (
-              <motion.div key={index} variants={itemVariants}>
-                <Card className="glass-panel h-full border border-border/50 hover:border-primary/40 transition-all duration-300 hover:shadow-xl group">
-                  <CardContent className="p-6">
+              <motion.div key={index} variants={fadeUp}>
+                <div className="glass-panel rounded-2xl h-full glow-card group overflow-hidden border-slate-200 dark:border-border/40">
+                  {/* Gradient top accent */}
+                  <div className={`h-1 bg-gradient-to-r ${category.gradient}`} />
+
+                  <div className="p-6">
                     <div className="flex items-center space-x-3 mb-5">
-                      <div className={`p-3 rounded-xl ${category.bgColor} ${category.color} group-hover:scale-110 transition-transform`}>
-                        <Icon className="w-6 h-6" />
+                      <div className={`p-3 rounded-xl bg-gradient-to-br ${category.gradient} group-hover:scale-110 transition-transform shadow-md shadow-indigo-500/20 text-white`}>
+                        <Icon className="w-5 h-5 text-white" />
                       </div>
-                      <h3 className="text-lg font-bold text-foreground">
-                        {category.title}
-                      </h3>
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-foreground">{category.title}</h3>
                     </div>
 
                     <div className="flex flex-wrap gap-2">
@@ -149,19 +137,18 @@ export function Skills() {
                         <motion.span
                           key={skillIndex}
                           whileHover={{ scale: 1.05 }}
-                          className="px-3 py-1.5 bg-secondary/80 hover:bg-primary hover:text-primary-foreground text-secondary-foreground rounded-lg text-xs font-semibold transition-all border border-border/40 shadow-sm cursor-default"
+                          className="px-3 py-1.5 bg-slate-100 dark:bg-secondary/50 hover:bg-indigo-600 hover:text-white dark:hover:bg-primary dark:hover:text-white text-slate-700 dark:text-muted-foreground rounded-lg text-xs font-semibold transition-all border border-slate-200 dark:border-border/30 shadow-xs cursor-default"
                         >
                           {skill}
                         </motion.span>
                       ))}
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               </motion.div>
             );
           })}
         </motion.div>
-
       </div>
     </section>
   );
