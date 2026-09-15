@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { Briefcase, Calendar, MapPin, Building2, CheckCircle2 } from 'lucide-react';
+import { TechBadge } from '../ui/TechBadge';
 
 const SPRING = [0.22, 1, 0.36, 1] as const;
 
@@ -196,7 +197,7 @@ export function Experience() {
                     {/* Tech pills */}
                     <div className="flex flex-wrap gap-2 pt-3" style={{ borderTop: '1px solid rgba(190,202,255,0.08)' }}>
                       {exp.tech.map((t, tIdx) => (
-                        <span key={tIdx} className="skill-token">{t}</span>
+                        <TechBadge key={tIdx} name={t} />
                       ))}
                     </div>
                   </div>

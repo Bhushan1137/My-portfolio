@@ -60,7 +60,7 @@ const keyMetrics: MetricItem[] = [
 const highlights = [
   {
     title: 'Multi-Channel AI Automation Architecture',
-    subtitle: 'Next.js 14, React Query, i18n (15 Languages) & RTL',
+    subtitle: 'Next.js 14, React Query',
     description: 'Engineered high-performance multilingual web infrastructure and programmatic SEO pipelines with MDX and Contentlayer2 for DuoChat AI.',
     badge: 'AI & Full Stack',
     index: '01',

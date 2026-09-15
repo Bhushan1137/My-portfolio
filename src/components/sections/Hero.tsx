@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { Download, ArrowRight, Github, Linkedin } from 'lucide-react';
+import { TechBadge } from '../ui/TechBadge';
 
 const titles = [
   'Software Developer – SDE I',

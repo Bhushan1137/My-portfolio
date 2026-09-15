@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { ExternalLink, Github, FolderGit2, Sparkles } from 'lucide-react';
+import { TechBadge } from '../ui/TechBadge';
 
 const SPRING = [0.22, 1, 0.36, 1] as const;
 
@@ -283,7 +284,7 @@ export function Projects() {
                     {/* Tech tokens */}
                     <div className="flex flex-wrap gap-2 pt-3" style={{ borderTop: '1px solid rgba(190,202,255,0.08)' }}>
                       {project.technologies.map((tech, techIndex) => (
-                        <span key={techIndex} className="skill-token">{tech}</span>
+                        <TechBadge key={techIndex} name={tech} />
                       ))}
                     </div>
                   </div>
