@@ -1,72 +1,156 @@
-import { Github, Linkedin, Mail, ArrowUp, Code2 } from 'lucide-react';
-import { Button } from './ui/Button';
+import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
     { icon: Github, href: 'https://github.com/Bhushan1137/', label: 'GitHub' },
-    {
-      icon: Linkedin,
-      href: 'https://www.linkedin.com/in/bhushan-mahajan-1137-bpm8435',
-      label: 'LinkedIn',
-    },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/bhushan-mahajan-1137-bpm8435', label: 'LinkedIn' },
     { icon: Mail, href: 'mailto:bmahajan1802@gmail.com', label: 'Email' },
   ];
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const navLinks = [
+    { name: 'About', href: '#about' },
+    { name: 'Experience', href: '#experience' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Contact', href: '#contact' },
+  ];
+
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const scrollToSection = (href: string) => {
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <footer className="border-t border-slate-200/80 dark:border-border/40 bg-white/80 dark:bg-background/80 backdrop-blur-xl relative z-10">
-      {/* Ambient gradient top accent */}
-      <div className="h-0.5 bg-gradient-to-r from-transparent via-indigo-500/40 dark:via-electric-indigo/40 to-transparent w-full" />
+    <footer
+      className="relative z-10"
+      style={{
+        background: '#04050b',
+        borderTop: '1px solid rgba(190,202,255,0.1)',
+      }}
+    >
+      {/* Subtle gradient line at top */}
+      <div
+        className="w-full"
+        style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(122,135,255,0.35), transparent)' }}
+      />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
-          <div className="text-center md:text-left">
-            <div className="flex items-center justify-center md:justify-start space-x-2 mb-1.5">
-              <div className="w-6 h-6 rounded-lg bg-indigo-500/10 dark:bg-primary/10 flex items-center justify-center text-indigo-600 dark:text-primary">
-                <Code2 className="w-3.5 h-3.5" />
-              </div>
-              <span className="text-base font-bold text-slate-900 dark:text-foreground">
-                Bhushan<span className="gradient-text">.dev</span>
-              </span>
-            </div>
-            <p className="text-xs text-slate-500 dark:text-muted-foreground max-w-sm">
-              © {currentYear} Bhushan Mahajan. Software Developer – SDE I. Crafted with React, Three.js & Tailwind CSS.
-            </p>
-          </div>
-
-          <div className="flex items-center space-x-5">
-            <div className="flex space-x-2.5">
-              {socialLinks.map((social, index) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={index}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-full bg-slate-100 dark:bg-secondary/40 hover:bg-indigo-600 hover:text-white dark:hover:bg-primary dark:hover:text-white text-slate-700 dark:text-muted-foreground transition-all duration-200 border border-slate-200 dark:border-border/30 shadow-xs"
-                    aria-label={social.label}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </a>
-                );
-              })}
-            </div>
-
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={scrollToTop}
-              className="rounded-full w-9 h-9 border-slate-300 dark:border-border/60 hover:bg-indigo-600 hover:text-white dark:hover:bg-primary dark:hover:text-white text-slate-700 dark:text-muted-foreground bg-white dark:bg-transparent shadow-xs cursor-pointer transition-all"
-              aria-label="Scroll to top"
+      <div
+        className="flex flex-col md:flex-row justify-between items-start gap-8 md:items-end"
+        style={{ padding: '3rem 6vw' }}
+      >
+        {/* Brand + description */}
+        <div className="flex flex-col gap-2.5">
+          <button
+            onClick={scrollToTop}
+            className="cursor-pointer text-left"
+          >
+            <span
+              style={{
+                fontFamily: 'Georgia, "Times New Roman", serif',
+                fontStyle: 'italic',
+                fontWeight: 400,
+                fontSize: '1.5rem',
+                color: '#eef0f8',
+                letterSpacing: '-0.06em',
+              }}
             >
-              <ArrowUp className="h-4 w-4" />
-            </Button>
+              BM
+            </span>
+            <span
+              style={{
+                fontFamily: 'Manrope, system-ui, sans-serif',
+                fontWeight: 600,
+                fontSize: '1.5rem',
+                color: '#eef0f8',
+                letterSpacing: '-0.08em',
+                marginLeft: '0.3rem',
+              }}
+            >
+              Bhushan Mahajan
+            </span>
+          </button>
+          <p
+            style={{
+              fontFamily: 'DM Mono, monospace',
+              fontSize: '9px',
+              fontWeight: 500,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: '#747c99',
+            }}
+          >
+            © {currentYear} — Software Developer & SDE I
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-4 items-start md:items-end">
+          {/* Nav links */}
+          <nav
+            className="flex flex-wrap gap-4 md:gap-6"
+            style={{
+              fontFamily: 'DM Mono, monospace',
+              fontSize: '10px',
+              fontWeight: 500,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+            }}
+          >
+            {navLinks.map((link) => (
+              <button
+                key={link.name}
+                onClick={() => scrollToSection(link.href)}
+                className="cursor-pointer transition-colors"
+                style={{ color: '#747c99', background: 'none', border: 'none', padding: 0 }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#eef0f8'; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#747c99'; }}
+              >
+                {link.name}
+              </button>
+            ))}
+          </nav>
+
+          {/* Social + scroll up */}
+          <div className="flex items-center gap-3">
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="flex items-center justify-center w-8 h-8 rounded-full transition-all"
+                  style={{
+                    background: 'rgba(190,202,255,0.06)',
+                    border: '1px solid rgba(190,202,255,0.12)',
+                    color: '#747c99',
+                  }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#eef0f8'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(141,182,255,0.4)'; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#747c99'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(190,202,255,0.12)'; }}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                </a>
+              );
+            })}
+
+            <button
+              onClick={scrollToTop}
+              aria-label="Scroll to top"
+              className="flex items-center justify-center w-8 h-8 rounded-full transition-all cursor-pointer"
+              style={{
+                background: 'rgba(190,202,255,0.06)',
+                border: '1px solid rgba(190,202,255,0.12)',
+                color: '#747c99',
+              }}
+              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#eef0f8'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(141,182,255,0.4)'; }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#747c99'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(190,202,255,0.12)'; }}
+            >
+              <ArrowUp className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
       </div>

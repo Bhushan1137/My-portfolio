@@ -16,12 +16,12 @@ import {
   MessageSquare,
   AlertCircle,
   Sparkles,
-  Radio,
 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
 import { Textarea } from '../ui/Textarea';
 import emailjs from '@emailjs/browser';
+
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -138,21 +138,18 @@ export function Contact() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-20 text-center"
         >
-          <div className="section-badge mx-auto mb-4">
-            <Radio className="w-3.5 h-3.5 animate-pulse text-indigo-600 dark:text-electric-cyan" />
-            <span>Signal Transmission</span>
-          </div>
-          <h2 className="section-title mb-4">
-            Let's Build Something <span className="gradient-text">Extraordinary</span>
+          <p className="eyebrow-label mb-6">Signal Transmission</p>
+          <h2 className="section-title text-foreground dark:text-[#eef0f8]">
+            Let's Build Something <em>Extraordinary</em>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full mx-auto mb-4" />
-          <p className="section-description">
+          <div className="w-16 h-px mt-6 mx-auto" style={{ background: 'linear-gradient(90deg, transparent, #7a87ff, transparent)' }} />
+          <p className="section-description mt-6">
             Available for software engineering roles, high-impact web development projects, and technical collaborations.
           </p>
         </motion.div>
@@ -161,32 +158,32 @@ export function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Contact Form */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
               className="lg:col-span-7 flex"
             >
-              <div className="glass-panel rounded-2xl p-6 sm:p-8 w-full glow-card border-slate-200 dark:border-border/40 flex flex-col justify-between relative overflow-hidden">
+              <div className="glass-panel rounded-2xl p-6 sm:p-8 w-full glow-card flex flex-col justify-between relative overflow-hidden">
                 {/* Gradient top highlight */}
-                <div className="h-1.5 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-electric-indigo dark:via-electric-violet dark:to-electric-pink absolute top-0 left-0 right-0" />
+                <div className="absolute top-0 left-0 right-0" style={{ height: '2px', background: 'linear-gradient(90deg, #4f5fff, #7a87ff, #8db6ff)' }} />
 
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-foreground">Send a Message</h3>
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-muted-foreground mt-1">
+                      <h3 style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: 'clamp(1.2rem, 2vw, 1.6rem)', fontWeight: 600, color: '#eef0f8', margin: 0, letterSpacing: '-0.04em' }}>Send a Message</h3>
+                      <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '10px', fontWeight: 500, color: '#737da9', letterSpacing: '0.1em', marginTop: '4px' }}>
                         Direct transmission to inbox with rapid turnaround.
                       </p>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:bg-primary/10 dark:text-primary">
-                      <MessageSquare className="w-5 h-5" />
+                    <div className="p-2.5 rounded-xl" style={{ background: 'rgba(122,135,255,0.1)', border: '1px solid rgba(190,202,255,0.18)' }}>
+                      <MessageSquare className="w-5 h-5" style={{ color: '#9faeff' }} />
                     </div>
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                      <label className="block text-xs font-mono font-bold text-slate-800 dark:text-foreground/80 mb-1.5 uppercase">
+                      <label style={{ fontFamily: 'DM Mono, monospace', fontSize: '9px', fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8790b4', display: 'block', marginBottom: '6px' }}>
                         Your Name
                       </label>
                       <Input
@@ -230,24 +227,24 @@ export function Contact() {
                       />
                     </div>
 
-                    <Button
+                    <button
                       type="submit"
-                      className="w-full rounded-2xl py-6 font-bold text-sm btn-gradient cursor-pointer"
+                      className="w-full btn-gradient cursor-pointer flex items-center justify-center gap-2"
+                      style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '0.88rem', fontWeight: 500, padding: '0.9rem' }}
                       disabled={isSubmitting}
                     >
                       {isSubmitting ? (
-                        <span className="flex items-center justify-center">
-                          <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
-                          Transmitting Transmission...
-                        </span>
+                        <>
+                          <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                          Transmitting...
+                        </>
                       ) : (
-                        <span className="flex items-center justify-center">
-                          <Send className="mr-2 h-4 w-4" />
+                        <>
+                          <Send className="h-4 w-4" />
                           Send Message
-                          <Sparkles className="ml-2 h-3.5 w-3.5" />
-                        </span>
+                        </>
                       )}
-                    </Button>
+                    </button>
                   </form>
                 </div>
 
@@ -292,22 +289,22 @@ export function Contact() {
 
             {/* Direct Contact Cards & Social Channels */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
               className="lg:col-span-5 flex flex-col justify-between space-y-6"
             >
               {/* Direct Info */}
-              <div className="glass-panel rounded-2xl p-6 glow-card border-slate-200 dark:border-border/40">
-                <h3 className="text-lg font-bold mb-4 text-slate-900 dark:text-foreground flex items-center">
-                  <Sparkles className="w-4 h-4 mr-2 text-indigo-600 dark:text-electric-cyan" />
+              <div className="glass-panel rounded-2xl p-6 glow-card">
+                <h3 style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '1.05rem', fontWeight: 600, color: '#eef0f8', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <Sparkles className="w-4 h-4" style={{ color: '#9faeff' }} />
                   Direct Channels
                 </h3>
 
                 <div className="space-y-3.5">
                   {/* Email */}
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-secondary/30 border border-slate-200 dark:border-border/30 flex items-center justify-between group hover:border-indigo-400 dark:hover:border-primary/30 transition-colors">
+                  <div className="p-3.5 rounded-xl flex items-center justify-between group transition-colors" style={{ background: 'rgba(122,135,255,0.05)', border: '1px solid rgba(190,202,255,0.12)' }}>
                     <div className="flex items-center space-x-3 overflow-hidden">
                       <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0 shadow-xs">
                         <Mail className="w-4 h-4" />
@@ -340,7 +337,7 @@ export function Contact() {
                   </div>
 
                   {/* Phone */}
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-secondary/30 border border-slate-200 dark:border-border/30 flex items-center justify-between group hover:border-purple-400 dark:hover:border-primary/30 transition-colors">
+                  <div className="p-3.5 rounded-xl flex items-center justify-between group transition-colors" style={{ background: 'rgba(122,135,255,0.05)', border: '1px solid rgba(190,202,255,0.12)' }}>
                     <div className="flex items-center space-x-3">
                       <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 shrink-0 shadow-xs">
                         <Phone className="w-4 h-4" />
@@ -373,7 +370,7 @@ export function Contact() {
                   </div>
 
                   {/* Location */}
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-secondary/30 border border-slate-200 dark:border-border/30 flex items-center space-x-3">
+                  <div className="p-3.5 rounded-xl flex items-center gap-3" style={{ background: 'rgba(122,135,255,0.05)', border: '1px solid rgba(190,202,255,0.12)' }}>
                     <div className="p-2.5 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 shrink-0 shadow-xs">
                       <MapPin className="w-4 h-4" />
                     </div>
@@ -390,8 +387,8 @@ export function Contact() {
               </div>
 
               {/* Social Network Hub */}
-              <div className="glass-panel rounded-2xl p-6 glow-card border-slate-200 dark:border-border/40 flex-grow">
-                <h3 className="text-lg font-bold mb-4 text-slate-900 dark:text-foreground">Connect Across Networks</h3>
+              <div className="glass-panel rounded-2xl p-6 glow-card flex-grow">
+                <h3 style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '1.05rem', fontWeight: 600, color: '#eef0f8', marginBottom: '1rem' }}>Connect Across Networks</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {socialLinks.map((social, index) => {
                     const Icon = social.icon;
@@ -401,12 +398,19 @@ export function Contact() {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center space-x-3 p-3 rounded-xl bg-slate-50 dark:bg-secondary/30 hover:bg-indigo-600 hover:text-white dark:hover:bg-primary dark:hover:text-white transition-all duration-200 border border-slate-200 dark:border-border/20 text-slate-800 dark:text-foreground group shadow-xs"
+                        className="flex items-center gap-3 p-3 rounded-xl transition-all duration-200 group"
+                        style={{
+                          background: 'rgba(122,135,255,0.05)',
+                          border: '1px solid rgba(190,202,255,0.12)',
+                          textDecoration: 'none',
+                        }}
+                        onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(122,135,255,0.15)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(141,182,255,0.3)'; }}
+                        onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(122,135,255,0.05)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(190,202,255,0.12)'; }}
                       >
-                        <Icon className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400 group-hover:text-white transition-colors" />
+                        <Icon className="h-4 w-4 shrink-0" style={{ color: '#9faeff' }} />
                         <div className="truncate">
-                          <span className="text-xs font-bold block">{social.label}</span>
-                          <span className="text-[10px] opacity-70 block truncate font-mono">
+                          <span style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '0.8rem', fontWeight: 600, color: '#eef0f8', display: 'block' }}>{social.label}</span>
+                          <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '10px', color: '#737da9', letterSpacing: '0.06em', display: 'block' }}>
                             {social.handle}
                           </span>
                         </div>

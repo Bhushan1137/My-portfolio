@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Moon, Sun, Menu, X, Code2, Sparkles } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Moon, Sun, Menu, X } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
-import { Button } from './ui/Button';
 import { cn } from '../lib/utils';
 
 const navItems = [
@@ -23,11 +23,8 @@ export function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
-
-      // Scroll spy for active section highlight
       const sections = navItems.map((item) => item.href.substring(1));
       const scrollPosition = window.scrollY + 150;
-
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = document.getElementById(sections[i]);
         if (section && section.offsetTop <= scrollPosition) {
@@ -36,7 +33,6 @@ export function Navbar() {
         }
       }
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -52,124 +48,133 @@ export function Navbar() {
   return (
     <nav
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
         isScrolled
-          ? 'py-2.5 backdrop-blur-xl bg-white/80 dark:bg-background/80 border-b border-slate-200/80 dark:border-border/40 shadow-sm dark:shadow-lg dark:shadow-black/20'
-          : 'bg-transparent py-4'
+          ? 'py-3 backdrop-blur-xl bg-background/70 border-b border-white/[0.06] dark:border-white/[0.04]'
+          : 'bg-transparent py-5'
       )}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-12 sm:h-14">
-          {/* Brand Logo */}
-          <div className="flex-shrink-0">
-            <button
-              onClick={() => scrollToSection('#home')}
-              className="flex items-center space-x-2.5 group cursor-pointer"
-            >
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-primary/10 flex items-center justify-center border border-indigo-500/20 dark:border-primary/20 group-hover:scale-105 transition-transform overflow-hidden relative shadow-sm">
-                {theme !== 'dark' ? (
-                  <img
-                    src="/bhushan_dark.png"
-                    alt="BM Logo"
-                    className="h-7 w-7 object-contain"
-                    onError={(e) => {
-                      (e.target as HTMLElement).style.display = 'none';
+      <div className="mx-auto px-[5.5vw] flex items-center justify-between">
+        {/* Brand — italic serif like reference */}
+        <button
+          onClick={() => scrollToSection('#home')}
+          className="group cursor-pointer flex-shrink-0"
+          aria-label="Go to home"
+        >
+          <span
+            className="text-[clamp(1.8rem,2.6vw,2.6rem)] leading-none text-foreground dark:text-[#eef2ff]"
+            style={{
+              fontFamily: 'Georgia, "Times New Roman", serif',
+              fontStyle: 'italic',
+              fontWeight: 400,
+              textShadow: theme === 'dark' ? '0 0 18px rgba(116,157,255,0.65)' : 'none',
+              transition: 'text-shadow 0.3s',
+              letterSpacing: '-0.02em',
+            }}
+          >
+            BM
+          </span>
+        </button>
+
+        {/* Desktop Navigation */}
+        <div className="hidden lg:flex items-center gap-[clamp(1.2rem,2.7vw,3rem)]">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.href.substring(1);
+            return (
+              <button
+                key={item.name}
+                onClick={() => scrollToSection(item.href)}
+                className={cn(
+                  'relative py-3 cursor-pointer transition-colors duration-250',
+                  'text-[clamp(0.75rem,0.9vw,0.95rem)] font-normal tracking-[-0.02em]',
+                  isActive
+                    ? 'text-[#f5f7ff] dark:text-[#f5f7ff]'
+                    : 'text-slate-600 dark:text-[#e7ebfac7] hover:text-slate-900 dark:hover:text-[#f5f7ff]'
+                )}
+                style={{ fontFamily: 'Manrope, system-ui, sans-serif' }}
+              >
+                {item.name}
+                {/* Active underline glow — reference style */}
+                {isActive && (
+                  <motion.div
+                    layoutId="nav-active-indicator"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full"
+                    style={{
+                      background: '#8db6ff',
+                      boxShadow: '0 0 12px #659cff',
                     }}
-                  />
-                ) : (
-                  <img
-                    src="/bhushan.png"
-                    alt="BM Logo"
-                    className="h-7 w-7 object-contain"
-                    onError={(e) => {
-                      (e.target as HTMLElement).style.display = 'none';
-                    }}
+                    transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
                   />
                 )}
-                <Code2 className="h-5 w-5 text-indigo-600 dark:text-primary hidden group-hover:block" />
-              </div>
-              <span className="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-foreground">
-                Bhushan<span className="gradient-text">.dev</span>
-              </span>
-            </button>
-          </div>
-
-          {/* Desktop Navigation Pill */}
-          <div className="hidden lg:flex items-center space-x-1 bg-slate-100/90 dark:bg-secondary/40 backdrop-blur-xl px-3 py-1.5 rounded-full border border-slate-200 dark:border-border/40 shadow-sm">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.href.substring(1);
-              return (
-                <button
-                  key={item.name}
-                  onClick={() => scrollToSection(item.href)}
-                  className={cn(
-                    'px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 cursor-pointer',
-                    isActive
-                      ? 'btn-gradient font-bold shadow-md shadow-indigo-500/30'
-                      : 'text-slate-600 dark:text-muted-foreground hover:text-slate-900 dark:hover:text-foreground hover:bg-white/80 dark:hover:bg-background/60'
-                  )}
-                >
-                  {item.name}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center space-x-3">
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={toggleTheme}
-              className="rounded-full w-9 h-9 border-slate-300 dark:border-border/50 bg-white/80 dark:bg-transparent hover:bg-slate-100 dark:hover:bg-accent cursor-pointer shadow-sm"
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? (
-                <Sun className="h-4 w-4 text-amber-400" />
-              ) : (
-                <Moon className="h-4 w-4 text-slate-800" />
-              )}
-            </Button>
-            <Button
-              size="sm"
-              className="rounded-full text-xs font-bold px-5 py-2 btn-gradient cursor-pointer"
-              onClick={() => scrollToSection('#contact')}
-            >
-              <Sparkles className="w-3.5 h-3.5 mr-1.5" />
-              Hire Me
-            </Button>
-          </div>
-
-          {/* Mobile Navigation Trigger */}
-          <div className="flex lg:hidden items-center space-x-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              className="rounded-full w-9 h-9 cursor-pointer"
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? (
-                <Sun className="h-4 w-4 text-amber-400" />
-              ) : (
-                <Moon className="h-4 w-4 text-slate-800" />
-              )}
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="rounded-xl w-9 h-9 border-slate-300 dark:border-border/60 cursor-pointer"
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
-          </div>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Desktop Actions */}
+        <div className="hidden lg:flex items-center gap-4">
+          {/* Theme toggle */}
+          <button
+            onClick={toggleTheme}
+            className={cn(
+              'w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-all duration-250',
+              'border border-white/10 dark:border-white/10',
+              'text-slate-600 dark:text-[#8f919d] hover:text-slate-900 dark:hover:text-[#f2f2f5]',
+              'hover:bg-white/10 dark:hover:bg-white/[0.06]'
+            )}
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-amber-400" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
+          </button>
+
+          {/* Hire Me — pill border CTA matching reference */}
+          <button
+            onClick={() => scrollToSection('#contact')}
+            className="btn-pill-outline cursor-pointer flex items-center gap-2 px-5 py-2 text-[0.78rem] font-medium"
+            style={{ fontFamily: 'Manrope, system-ui, sans-serif' }}
+          >
+            <span>Let's Talk</span>
+            <span className="text-[#8db6ff]">↗</span>
+          </button>
+        </div>
+
+        {/* Mobile triggers */}
+        <div className="flex lg:hidden items-center gap-2">
+          <button
+            onClick={toggleTheme}
+            className="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer text-slate-600 dark:text-[#8f919d] hover:text-slate-900 dark:hover:text-[#f2f2f5] transition-colors"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-amber-400" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
+          </button>
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer border border-white/10 text-slate-700 dark:text-[#8f919d] hover:text-slate-900 dark:hover:text-foreground transition-colors"
+            aria-label="Toggle menu"
+          >
+            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Dropdown */}
+      <AnimatePresence>
         {isMobileMenuOpen && (
-          <div className="lg:hidden mt-3 p-4 glass-panel rounded-2xl border border-slate-200 dark:border-border/60 shadow-2xl space-y-1 animate-in fade-in slide-in-from-top-4 duration-200">
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
+            className="lg:hidden mx-4 mt-3 p-4 glass-panel rounded-2xl border border-white/[0.08] shadow-2xl space-y-1"
+          >
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (
@@ -177,27 +182,29 @@ export function Navbar() {
                   key={item.name}
                   onClick={() => scrollToSection(item.href)}
                   className={cn(
-                    'block w-full text-left px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer',
+                    'block w-full text-left px-4 py-2.5 text-sm rounded-xl transition-all cursor-pointer',
                     isActive
-                      ? 'btn-gradient font-bold'
-                      : 'text-slate-600 dark:text-muted-foreground hover:bg-slate-100 dark:hover:bg-accent hover:text-slate-900 dark:hover:text-foreground'
+                      ? 'text-[#f5f7ff] bg-[rgba(122,135,255,0.12)] border border-[rgba(190,202,255,0.2)]'
+                      : 'text-slate-600 dark:text-[#aeb0bb] hover:bg-white/[0.04] dark:hover:bg-white/[0.04] hover:text-foreground'
                   )}
+                  style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontWeight: 400 }}
                 >
                   {item.name}
                 </button>
               );
             })}
-            <div className="pt-2 mt-2 border-t border-slate-200 dark:border-border/40">
-              <Button
-                className="w-full text-xs font-bold rounded-xl py-2.5 btn-gradient cursor-pointer"
+            <div className="pt-2 mt-2 border-t border-white/[0.06]">
+              <button
+                className="w-full btn-pill-outline py-2.5 text-xs font-medium cursor-pointer"
                 onClick={() => scrollToSection('#contact')}
+                style={{ fontFamily: 'Manrope, system-ui, sans-serif' }}
               >
-                Get In Touch
-              </Button>
+                Let's Talk ↗
+              </button>
             </div>
-          </div>
+          </motion.div>
         )}
-      </div>
+      </AnimatePresence>
     </nav>
   );
 }

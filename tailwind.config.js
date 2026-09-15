@@ -8,8 +8,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Inter"', 'system-ui', 'sans-serif'],
-        mono: ['"Fira Code"', 'monospace'],
+        sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+        mono: ['"DM Mono"', 'monospace'],
+        serif: ['Georgia', '"Times New Roman"', 'serif'],
       },
       colors: {
         border: 'hsl(var(--border))',

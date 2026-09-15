@@ -1,12 +1,23 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, FolderGit2, Star, Sparkles, Layers } from 'lucide-react';
-import { Button } from '../ui/Button';
+import type { Variants } from 'framer-motion';
+import { ExternalLink, Github, FolderGit2, Sparkles } from 'lucide-react';
+
+const SPRING = [0.22, 1, 0.36, 1] as const;
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 32 },
+  show: (delay: number = 0) => ({
+    opacity: 1, y: 0,
+    transition: { duration: 0.9, ease: SPRING, delay },
+  }),
+};
 
 type Category = 'All' | 'Live Project' | 'Full Stack' | 'Frontend';
 
 interface Project {
   title: string;
+  index: string;
   category: 'Live Project' | 'Full Stack' | 'Frontend';
   isLiveProject?: boolean;
   description: string;
@@ -18,28 +29,28 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: 'DUOCHAT – AI AUTOMATION PLATFORM',
+    title: 'DuoChat – AI Automation Platform',
+    index: '01',
     category: 'Live Project',
     isLiveProject: true,
-    description:
-      'A multi-channel AI automation platform supporting WhatsApp, Instagram, AI Calling, Shopify, LinkedIn, and omni-channel messaging. High-performance marketing website with multilingual internationalization.',
+    description: 'A multi-channel AI automation platform supporting WhatsApp, Instagram, AI Calling, Shopify, LinkedIn, and omni-channel messaging. High-performance marketing website with multilingual internationalization.',
     highlights: [
       'Developed and maintained high-performance marketing website using Next.js 14, TypeScript, React, and Tailwind CSS',
       'Implemented internationalization (i18n) for 15 languages, including full RTL language support',
-      'Engineered scalable multilingual content pipelines with MDX and Contentlayer2 for documentation, blogs, and industry pages',
+      'Engineered scalable multilingual content pipelines with MDX and Contentlayer2',
       'Integrated modern UI libraries and fluid animations using HeroUI, Framer Motion, and GSAP',
-      'Contributed to robust SEO infrastructure: dynamic sitemaps, hreflang support, structured data (JSON-LD), and programmatic SEO',
+      'Contributed to robust SEO: dynamic sitemaps, hreflang support, structured data (JSON-LD)',
     ],
     technologies: ['Next.js 14', 'TypeScript', 'React', 'Tailwind CSS', 'React Query', 'HeroUI', 'Framer Motion', 'GSAP', 'MDX', 'i18n'],
     github: 'https://github.com/Bhushan1137/',
     demo: 'https://duochat.ai/',
   },
   {
-    title: 'GYNOVEDA MARKETING WEBSITE',
+    title: 'Gynoveda Marketing Website',
+    index: '02',
     category: 'Live Project',
     isLiveProject: true,
-    description:
-      'A production-grade healthcare marketing platform built with Next.js, React.js, TypeScript, and Strapi CMS. Delivering high-performance, SEO-optimized dynamic pages with SSG, SSR, and ISR rendering.',
+    description: 'A production-grade healthcare marketing platform built with Next.js, React.js, TypeScript, and Strapi CMS. Delivering high-performance, SEO-optimized dynamic pages with SSG, SSR, and ISR rendering.',
     highlights: [
       'Built dynamic pages integrating Strapi CMS with REST APIs and TypeScript modeling',
       'Server-Side Rendering (SSR) & Incremental Static Regeneration (ISR) for SEO & speed',
@@ -51,10 +62,10 @@ const projects: Project[] = [
     demo: 'https://www.gynoveda.com/',
   },
   {
-    title: 'Movie Ticket Booking Web Application',
+    title: 'Movie Ticket Booking App',
+    index: '03',
     category: 'Full Stack',
-    description:
-      'A BookMyShow-like platform built with React.js, Firebase (Auth & Firestore), and Material UI. Implemented Firestore transactions for seat reservation to prevent double booking, temporary seat-hold automatic expiration, and role-based navigation.',
+    description: 'A BookMyShow-like platform built with React.js, Firebase (Auth & Firestore), and Material UI. Implemented Firestore transactions for seat reservation to prevent double booking.',
     highlights: [
       'Real-time Firestore seat reservations with double-booking prevention',
       'Automatic temporary seat-hold expiration mechanism',
@@ -66,10 +77,10 @@ const projects: Project[] = [
     demo: 'https://movie-ticket-booking-bhushan.vercel.app/home',
   },
   {
-    title: 'Rippletone - Musical Website',
+    title: 'Rippletone – Musical Website',
+    index: '04',
     category: 'Full Stack',
-    description:
-      'A dynamic music streaming platform utilizing React.js for front-end and Node.js/Express.js for backend REST APIs. Implemented full CRUD operations for playlists and playback state with Context API.',
+    description: 'A dynamic music streaming platform utilizing React.js for front-end and Node.js/Express.js for backend REST APIs. Full CRUD operations for playlists and playback state.',
     highlights: [
       'Full-stack architecture with custom Node.js/Express REST API endpoints',
       'Playlist management & music streaming state synchronization',
@@ -81,9 +92,9 @@ const projects: Project[] = [
   },
   {
     title: 'Hotel Booking Website',
+    index: '05',
     category: 'Frontend',
-    description:
-      'Front-end hotel search and booking application built with ReactJS. Features interactive location filtering, star rating selection, and intuitive user interface.',
+    description: 'Front-end hotel search and booking application built with ReactJS. Features interactive location filtering, star rating selection, and intuitive user interface.',
     highlights: [
       'Location and rating filter algorithms for fast search results',
       'Clean component architecture with responsive layout design',
@@ -105,44 +116,64 @@ export function Projects() {
   return (
     <section id="projects" className="py-24 sm:py-28 lg:py-36 relative overflow-hidden section-container">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          custom={0}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="mb-16 text-center"
         >
-          <div className="section-badge mx-auto mb-4">
-            <FolderGit2 className="w-3.5 h-3.5" />
-            <span>Featured Portfolio</span>
-          </div>
-          <h2 className="section-title mb-4">
-            Projects & <span className="gradient-text">Live Work</span>
+          <p className="eyebrow-label mb-6">Featured Portfolio</p>
+          <h2 className="section-title text-foreground dark:text-[#eef0f8]">
+            Projects & <em>Live Work</em>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full mx-auto mb-4" />
-          <p className="section-description">
+          <div className="w-16 h-px mt-6 mx-auto" style={{ background: 'linear-gradient(90deg, transparent, #7a87ff, transparent)' }} />
+          <p className="section-description mt-6">
             Showcase of enterprise client platforms, AI automation platforms, and full-stack personal applications.
           </p>
         </motion.div>
 
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        {/* Filter pills */}
+        <motion.div
+          custom={0.1}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="flex flex-wrap items-center justify-center gap-2 mb-14"
+        >
           {(['All', 'Live Project', 'Full Stack', 'Frontend'] as Category[]).map((category) => (
             <button
               key={category}
               onClick={() => setActiveFilter(category)}
-              className={`px-5 py-2 text-xs sm:text-sm font-semibold rounded-full transition-all duration-300 cursor-pointer ${
-                activeFilter === category
-                  ? 'btn-gradient font-bold shadow-md shadow-indigo-500/30 scale-105'
-                  : 'bg-white/90 dark:bg-secondary/40 text-slate-700 dark:text-muted-foreground border border-slate-200 dark:border-border/40 hover:bg-slate-100 dark:hover:bg-secondary hover:text-indigo-600 dark:hover:text-foreground shadow-sm'
-              }`}
+              className="cursor-pointer transition-all duration-300"
+              style={{
+                fontFamily: 'DM Mono, monospace',
+                fontSize: '10px',
+                fontWeight: 500,
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                padding: '0.5rem 1.1rem',
+                borderRadius: '999px',
+                border: activeFilter === category
+                  ? '1px solid rgba(141,182,255,0.7)'
+                  : '1px solid rgba(190,202,255,0.2)',
+                background: activeFilter === category
+                  ? 'linear-gradient(135deg, rgba(79,95,255,0.3), rgba(122,135,255,0.2))'
+                  : 'rgba(122,135,255,0.04)',
+                color: activeFilter === category ? '#eef0f8' : '#8790b4',
+                transform: activeFilter === category ? 'translateY(-1px)' : 'none',
+                boxShadow: activeFilter === category ? '0 0 18px rgba(122,135,255,0.2)' : 'none',
+              }}
             >
-              {category === 'Live Project' && <Sparkles className="w-3.5 h-3.5 inline mr-1.5 text-amber-300" />}
+              {category === 'Live Project' && <Sparkles className="w-3 h-3 inline mr-1.5" style={{ color: '#fbbf24' }} />}
               {category}
             </button>
           ))}
-        </div>
+        </motion.div>
 
         {/* Project Cards */}
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
@@ -151,101 +182,152 @@ export function Projects() {
               <motion.div
                 key={project.title}
                 layout
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.4, ease: SPRING, delay: index * 0.06 }}
                 className={project.isLiveProject ? 'md:col-span-2' : ''}
               >
                 <div
-                  className={`glass-panel rounded-2xl h-full flex flex-col overflow-hidden tilt-card group relative ${
-                    project.isLiveProject
-                      ? 'border-indigo-300/80 dark:border-primary/40 ring-1 ring-indigo-500/20 bg-gradient-to-br from-indigo-500/5 via-purple-500/5 to-transparent'
-                      : 'border-slate-200 dark:border-border/30 hover:border-indigo-400 dark:hover:border-primary/30'
-                  } transition-all duration-300`}
+                  className="glass-panel rounded-2xl h-full flex flex-col overflow-hidden tilt-card group relative"
+                  style={{
+                    border: project.isLiveProject
+                      ? '1px solid rgba(141,182,255,0.32)'
+                      : '1px solid rgba(190,202,255,0.14)',
+                    boxShadow: project.isLiveProject
+                      ? '0 0 40px rgba(122,135,255,0.08)'
+                      : 'none',
+                  }}
                 >
-                  {/* Gradient top border */}
+                  {/* Gradient top accent */}
                   <div
-                    className={`h-1.5 ${
-                      project.isLiveProject
-                        ? 'bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-electric-indigo dark:via-electric-violet dark:to-electric-cyan'
-                        : 'bg-gradient-to-r from-indigo-500/60 to-violet-500/60'
-                    }`}
+                    className="h-1"
+                    style={{
+                      background: project.isLiveProject
+                        ? 'linear-gradient(90deg, #4f5fff, #7a87ff, #8db6ff)'
+                        : 'linear-gradient(90deg, rgba(122,135,255,0.5), rgba(141,182,255,0.3))',
+                    }}
                   />
 
                   {/* Live badge */}
                   {project.isLiveProject && (
-                    <div className="absolute top-4 right-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-bold uppercase px-3 py-1.5 rounded-full shadow-md flex items-center space-x-1.5 z-10 border border-white/20">
-                      <Star className="w-3 h-3 fill-current text-white" />
-                      <span>Client Live Project</span>
+                    <div
+                      className="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full z-10"
+                      style={{
+                        fontFamily: 'DM Mono, monospace',
+                        fontSize: '9px',
+                        fontWeight: 500,
+                        letterSpacing: '0.16em',
+                        textTransform: 'uppercase',
+                        color: '#fef3c7',
+                        background: 'rgba(245,158,11,0.15)',
+                        border: '1px solid rgba(245,158,11,0.3)',
+                      }}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block" style={{ boxShadow: '0 0 6px rgba(251,191,36,0.8)' }} />
+                      Client Live
                     </div>
                   )}
 
                   {/* Content */}
                   <div className="p-6 sm:p-8 flex-grow">
-                    <div className="flex items-center space-x-2 text-[11px] font-mono font-bold text-indigo-600 dark:text-primary uppercase tracking-widest mb-2">
-                      <Layers className="w-3.5 h-3.5" />
-                      <span>{project.category}</span>
+                    {/* Project index + category */}
+                    <div className="flex items-center gap-3 mb-3">
+                      <span
+                        style={{ fontFamily: 'DM Mono, monospace', fontSize: '10px', color: '#737da9', letterSpacing: '0.14em' }}
+                      >
+                        {project.index}
+                      </span>
+                      <span
+                        className="flex items-center gap-1.5"
+                        style={{ fontFamily: 'DM Mono, monospace', fontSize: '10px', fontWeight: 500, color: '#8db6ff', letterSpacing: '0.18em', textTransform: 'uppercase' }}
+                      >
+                        <FolderGit2 className="w-3.5 h-3.5" />
+                        {project.category}
+                      </span>
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-bold mb-3 text-slate-900 dark:text-foreground group-hover:text-indigo-600 dark:group-hover:text-primary transition-colors">
+                    <h3
+                      className="group-hover:text-[#9faeff] transition-colors mb-3"
+                      style={{
+                        fontFamily: 'Manrope, system-ui, sans-serif',
+                        fontSize: project.isLiveProject ? 'clamp(1.6rem, 3.5vw, 2.8rem)' : 'clamp(1.3rem, 2.2vw, 1.8rem)',
+                        fontWeight: 500,
+                        letterSpacing: '-0.05em',
+                        lineHeight: 1.05,
+                        color: '#eef0f8',
+                      }}
+                    >
                       {project.title}
                     </h3>
 
-                    <p className="text-sm text-slate-600 dark:text-muted-foreground leading-relaxed mb-5 font-normal">
+                    <p
+                      className="mb-5"
+                      style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '0.88rem', color: '#aeb3c8', lineHeight: 1.65 }}
+                    >
                       {project.description}
                     </p>
 
                     {/* Highlights */}
-                    <div className="mb-5">
-                      <h4 className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-800 dark:text-foreground/80 mb-2.5">
-                        Key Engineering Highlights:
-                      </h4>
-                      <ul className="space-y-2">
-                        {project.highlights.map((h, hIdx) => (
-                          <li key={hIdx} className="text-xs sm:text-sm text-slate-600 dark:text-muted-foreground flex items-start">
-                            <span className="text-indigo-600 dark:text-electric-cyan font-bold mr-2 mt-0.5">▸</span>
-                            <span>{h}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    <ul className="space-y-2 mb-5">
+                      {project.highlights.map((h, hIdx) => (
+                        <li key={hIdx} className="flex items-start">
+                          <span style={{ color: '#7a87ff', fontFamily: 'DM Mono, monospace', marginRight: '0.6rem', marginTop: '0.05rem' }}>↳</span>
+                          <span style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '0.82rem', color: '#b4b9cf', lineHeight: 1.55 }}>
+                            {h}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
 
-                    {/* Tech tags */}
-                    <div className="flex flex-wrap gap-1.5 pt-2">
+                    {/* Tech tokens */}
+                    <div className="flex flex-wrap gap-2 pt-3" style={{ borderTop: '1px solid rgba(190,202,255,0.08)' }}>
                       {project.technologies.map((tech, techIndex) => (
-                        <span
-                          key={techIndex}
-                          className="px-2.5 py-1 bg-slate-100 dark:bg-secondary/50 text-slate-700 dark:text-muted-foreground rounded-lg text-[11px] font-mono border border-slate-200 dark:border-border/30 hover:border-indigo-400 dark:hover:border-primary/40 hover:text-indigo-600 dark:hover:text-foreground transition-colors shadow-xs"
-                        >
-                          {tech}
-                        </span>
+                        <span key={techIndex} className="skill-token">{tech}</span>
                       ))}
                     </div>
                   </div>
 
-                  {/* Footer */}
-                  <div className="px-6 sm:px-8 py-4 border-t border-slate-200/80 dark:border-border/30 flex flex-wrap gap-3 bg-slate-50/70 dark:bg-secondary/10">
+                  {/* Card footer */}
+                  <div
+                    className="px-6 sm:px-8 py-4 flex flex-wrap gap-3"
+                    style={{ borderTop: '1px solid rgba(190,202,255,0.08)', background: 'rgba(5,8,23,0.3)' }}
+                  >
                     {project.github && (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="rounded-xl text-xs font-semibold border-slate-300 dark:border-border/40 hover:border-indigo-500 hover:text-indigo-600 text-slate-800 dark:text-foreground bg-white dark:bg-transparent shadow-sm cursor-pointer"
+                      <button
+                        className="cursor-pointer flex items-center gap-1.5 transition-all hover:-translate-y-0.5"
+                        style={{
+                          fontFamily: 'DM Mono, monospace',
+                          fontSize: '11px',
+                          fontWeight: 500,
+                          letterSpacing: '0.1em',
+                          color: '#aeb0bb',
+                          background: 'rgba(190,202,255,0.06)',
+                          border: '1px solid rgba(190,202,255,0.18)',
+                          borderRadius: '999px',
+                          padding: '0.45rem 1rem',
+                        }}
                         onClick={() => window.open(project.github, '_blank', 'noopener,noreferrer')}
                       >
-                        <Github className="mr-1.5 h-3.5 w-3.5" />
+                        <Github className="h-3.5 w-3.5" />
                         Repository
-                      </Button>
+                      </button>
                     )}
                     {project.demo && (
-                      <Button
-                        size="sm"
-                        className="rounded-xl text-xs font-bold btn-gradient cursor-pointer"
+                      <button
+                        className="cursor-pointer flex items-center gap-1.5 btn-gradient"
+                        style={{
+                          fontFamily: 'DM Mono, monospace',
+                          fontSize: '11px',
+                          fontWeight: 500,
+                          letterSpacing: '0.1em',
+                          padding: '0.45rem 1rem',
+                        }}
                         onClick={() => window.open(project.demo, '_blank', 'noopener,noreferrer')}
                       >
-                        <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
+                        <ExternalLink className="h-3.5 w-3.5" />
                         Live Platform
-                      </Button>
+                      </button>
                     )}
                   </div>
                 </div>
