@@ -1,10 +1,5 @@
 import { useState, useEffect } from 'react';
 
-/**
- * Detects if the user prefers reduced motion via the
- * `prefers-reduced-motion: reduce` media query.
- * Returns true when animations should be disabled / simplified.
- */
 export function useReducedMotion(): boolean {
   const [prefersReduced, setPrefersReduced] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -12,10 +7,10 @@ export function useReducedMotion(): boolean {
   });
 
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handler = (e: MediaQueryListEvent) => setPrefersReduced(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleMediaChange = (event: MediaQueryListEvent) => setPrefersReduced(event.matches);
+    mediaQuery.addEventListener('change', handleMediaChange);
+    return () => mediaQuery.removeEventListener('change', handleMediaChange);
   }, []);
 
   return prefersReduced;

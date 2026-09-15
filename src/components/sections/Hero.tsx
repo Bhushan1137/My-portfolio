@@ -302,9 +302,7 @@ export function Hero() {
                 Stack
               </span>
               {['React.js', 'Next.js 14', 'TypeScript', 'Node.js', 'Strapi CMS', 'AWS S3'].map((tech) => (
-                <span key={tech} className="skill-token">
-                  {tech}
-                </span>
+                <TechBadge key={tech} name={tech} />
               ))}
             </motion.div>
           </div>

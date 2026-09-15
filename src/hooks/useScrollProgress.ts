@@ -1,44 +1,40 @@
 import { useState, useEffect, useCallback } from 'react';
 
-/**
- * Returns the overall scroll progress of the page as a number from 0 to 1.
- * Optionally returns a per-section progress if a sectionId is provided.
- */
 export function useScrollProgress(sectionId?: string) {
   const [progress, setProgress] = useState(0);
   const [sectionProgress, setSectionProgress] = useState(0);
 
-  const handleScroll = useCallback(() => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const globalProgress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+  const calculateProgress = useCallback(() => {
+    const currentScrollY = window.scrollY;
+    const totalScrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const globalProgress = totalScrollableHeight > 0 ? Math.min(currentScrollY / totalScrollableHeight, 1) : 0;
     setProgress(globalProgress);
 
     if (sectionId) {
-      const el = document.getElementById(sectionId);
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        const sectionTop = rect.top + scrollTop;
-        const sectionHeight = el.offsetHeight;
-        const viewportCenter = scrollTop + window.innerHeight / 2;
+      const sectionElement = document.getElementById(sectionId);
+      if (sectionElement) {
+        const boundingBox = sectionElement.getBoundingClientRect();
+        const sectionTop = boundingBox.top + currentScrollY;
+        const sectionHeight = sectionElement.offsetHeight;
+        const viewportCenter = currentScrollY + window.innerHeight / 2;
         const sectionStart = sectionTop - window.innerHeight;
         const sectionEnd = sectionTop + sectionHeight;
-        const range = sectionEnd - sectionStart;
-        const p = range > 0 ? Math.min(Math.max((viewportCenter - sectionStart) / range, 0), 1) : 0;
-        setSectionProgress(p);
+        const scrollRange = sectionEnd - sectionStart;
+        const calculatedProgress = scrollRange > 0 ? Math.min(Math.max((viewportCenter - sectionStart) / scrollRange, 0), 1) : 0;
+        setSectionProgress(calculatedProgress);
       }
     }
   }, [sectionId]);
 
   useEffect(() => {
-    handleScroll(); // Initial calculation
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
+    calculateProgress();
+    window.addEventListener('scroll', calculateProgress, { passive: true });
+    window.addEventListener('resize', calculateProgress, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('scroll', calculateProgress);
+      window.removeEventListener('resize', calculateProgress);
     };
-  }, [handleScroll]);
+  }, [calculateProgress]);
 
   return { progress, sectionProgress };
 }
