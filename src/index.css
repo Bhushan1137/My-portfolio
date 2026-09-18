@@ -4,7 +4,6 @@
 
 @layer base {
   :root {
-    /* Light mode */
     --background: 220 30% 98%;
     --foreground: 224 71% 8%;
     --card: 0 0% 100%;
@@ -28,24 +27,23 @@
   }
 
   .dark {
-    /* Dark mode */
-    --background: 240 76% 4%;      /* #03040a */
-    --foreground: 240 13% 96%;     /* #f2f2f5 */
-    --card: 236 71% 6%;            /* #050817 */
+    --background: 240 76% 4%;
+    --foreground: 240 13% 96%;
+    --card: 236 71% 6%;
     --card-foreground: 240 13% 96%;
     --popover: 236 71% 6%;
     --popover-foreground: 240 13% 96%;
-    --primary: 233 100% 73%;       /* #7a87ff */
+    --primary: 233 100% 73%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 235 50% 10%;      /* deep navy */
+    --secondary: 235 50% 10%;
     --secondary-foreground: 240 13% 90%;
     --muted: 235 50% 10%;
-    --muted-foreground: 240 10% 63%;  /* #a5a6b2 */
+    --muted-foreground: 240 10% 63%;
     --accent: 233 50% 16%;
     --accent-foreground: 233 100% 80%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 20% 14%;         /* #ffffff1c equivalent */
+    --border: 240 20% 14%;
     --input: 240 20% 14%;
     --ring: 233 100% 73%;
   }
@@ -67,7 +65,6 @@
   }
 }
 
-/* ━━━ Custom Scrollbar ━━━ */
 ::-webkit-scrollbar {
   width: 5px;
 }
@@ -82,12 +79,10 @@
   background: rgba(141, 182, 255, 0.6);
 }
 
-/* ━━━ DM Mono utility ━━━ */
 .font-dm-mono {
   font-family: 'DM Mono', monospace;
 }
 
-/* ━━━ Eyebrow / Kicker label (DM Mono style) ━━━ */
 .eyebrow-label {
   font-family: 'DM Mono', monospace;
   font-size: 10px;
@@ -101,7 +96,6 @@
   color: #aeb8e8;
 }
 
-/* ━━━ Section Badge (updated to DM Mono style) ━━━ */
 .section-badge {
   display: inline-flex;
   align-items: center;
@@ -124,7 +118,6 @@
   border-color: rgba(190, 202, 255, 0.18);
 }
 
-/* ━━━ Section title ━━━ */
 .section-title {
   font-family: 'Manrope', system-ui, sans-serif;
   font-size: clamp(2.8rem, 7vw, 7rem);
@@ -144,7 +137,6 @@
   color: #8991b0;
 }
 
-/* ━━━ Section description ━━━ */
 .section-description {
   color: #8f96b1;
   max-width: 44rem;
@@ -157,7 +149,6 @@
   color: #8f96b1;
 }
 
-/* ━━━ Dark Glassmorphism card ━━━ */
 .glass-panel {
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
@@ -177,7 +168,6 @@
     0 0 40px rgba(73, 76, 180, 0.12);
 }
 
-/* ━━━ Glow card hover ━━━ */
 .glow-card {
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -195,7 +185,6 @@
     0 0 48px rgba(122, 135, 255, 0.18);
 }
 
-/* ━━━ Pill token (skill tags) ━━━ */
 .skill-token {
   font-family: 'DM Mono', monospace;
   font-size: 0.78rem;
@@ -216,7 +205,6 @@
   transform: translateY(-3px);
 }
 
-/* ━━━ Gradient text — blue-violet only (no pink) ━━━ */
 .gradient-text {
   background: linear-gradient(135deg, #9faeff 0%, #c4c9df 50%, #8db6ff 100%);
   background-size: 200% 200%;
@@ -235,7 +223,6 @@
   background-clip: text;
 }
 
-/* ━━━ Primary button gradient ━━━ */
 .btn-gradient {
   background: linear-gradient(135deg, #4f5fff 0%, #7a87ff 50%, #8db6ff 100%) !important;
   color: #ffffff !important;
@@ -251,7 +238,6 @@
   transform: translateY(0);
 }
 
-/* ━━━ Pill CTA button (outline style like reference) ━━━ */
 .btn-pill-outline {
   color: #f3f5ff;
   border: 1px solid rgba(142, 181, 255, 0.72);
@@ -265,7 +251,6 @@
   box-shadow: 0 0 24px rgba(86, 139, 255, 0.35);
 }
 
-/* ━━━ Gradient border ━━━ */
 .gradient-border {
   position: relative;
 }
@@ -283,7 +268,6 @@
   pointer-events: none;
 }
 
-/* ━━━ Tilt Card ━━━ */
 .tilt-card {
   transform-style: preserve-3d;
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s;
@@ -292,7 +276,6 @@
   transform: perspective(1000px) rotateY(-1deg) rotateX(1deg) translateY(-5px);
 }
 
-/* ━━━ Scroll-reveal utility ━━━ */
 .scroll-reveal {
   opacity: 0;
   transform: translateY(38px);
@@ -304,7 +287,6 @@
   transform: none;
 }
 
-/* ━━━ Hero FadeUp animation ━━━ */
 @keyframes heroFadeUp {
   0% {
     opacity: 0;
@@ -318,7 +300,6 @@
   }
 }
 
-/* ━━━ Keyframes ━━━ */
 @keyframes gradientTextShift {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -353,7 +334,6 @@
   animation-delay: 4s;
 }
 
-/* ━━━ Glow effects ━━━ */
 .glow-primary {
   box-shadow: 0 4px 20px rgba(122, 135, 255, 0.35);
 }
@@ -361,13 +341,11 @@
   box-shadow: 0 0 28px rgba(122, 135, 255, 0.45), 0 0 64px rgba(122, 135, 255, 0.15);
 }
 
-/* ━━━ Section container ━━━ */
 .section-container {
   position: relative;
   z-index: 1;
 }
 
-/* ━━━ Loading Screen ━━━ */
 .loading-gradient {
   background: linear-gradient(90deg, #4f5fff, #7a87ff, #8db6ff, #9faeff, #4f5fff);
   background-size: 300% 100%;
@@ -380,7 +358,6 @@
   100% { background-position: 0% 50%; }
 }
 
-/* ━━━ Infinite Marquee Carousel ━━━ */
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
@@ -405,7 +382,6 @@
   animation-duration: 32s;
 }
 
-/* ━━━ Reduced Motion ━━━ */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

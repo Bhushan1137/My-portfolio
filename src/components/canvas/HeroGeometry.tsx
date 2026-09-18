@@ -4,64 +4,54 @@ import * as THREE from 'three';
 import { useMousePosition } from '../../hooks/useMousePosition';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
 
-/**
- * Hero section 3D element — a rotating wireframe icosahedron
- * with orbiting particles. Reacts to mouse position for parallax.
- * Scales down and fades as user scrolls past hero.
- */
 export function HeroGeometry() {
   const groupRef = useRef<THREE.Group>(null);
   const icoRef = useRef<THREE.Mesh>(null);
   const particlesRef = useRef<THREE.Points>(null);
-  const mouse = useMousePosition();
+  const mousePosition = useMousePosition();
   const { sectionProgress } = useScrollProgress('home');
 
-  // Generate orbiting particle positions
   const particlePositions = useMemo(() => {
     const count = 200;
-    const pos = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
+    const positions = new Float32Array(count * 3);
+    for (let index = 0; index < count; index++) {
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
-      const r = 2.2 + Math.random() * 1.5;
-      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      pos[i * 3 + 2] = r * Math.cos(phi);
+      const radius = 2.2 + Math.random() * 1.5;
+      positions[index * 3] = radius * Math.sin(phi) * Math.cos(theta);
+      positions[index * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+      positions[index * 3 + 2] = radius * Math.cos(phi);
     }
-    return pos;
+    return positions;
   }, []);
 
   useFrame((state) => {
     if (!groupRef.current) return;
-    const t = state.clock.getElapsedTime();
+    const elapsedTime = state.clock.getElapsedTime();
 
-    // Parallax from mouse
     groupRef.current.rotation.y = THREE.MathUtils.lerp(
       groupRef.current.rotation.y,
-      mouse.x * 0.3 + t * 0.15,
+      mousePosition.x * 0.3 + elapsedTime * 0.15,
       0.05
     );
     groupRef.current.rotation.x = THREE.MathUtils.lerp(
       groupRef.current.rotation.x,
-      mouse.y * 0.2 + Math.sin(t * 0.3) * 0.1,
+      mousePosition.y * 0.2 + Math.sin(elapsedTime * 0.3) * 0.1,
       0.05
     );
 
-    // Scale down and shift up as user scrolls past hero
     const scrollFactor = Math.max(1 - sectionProgress * 1.5, 0);
     groupRef.current.scale.setScalar(scrollFactor * 1.2);
     groupRef.current.position.y = -sectionProgress * 3;
 
-    // Rotate particles independently
     if (particlesRef.current) {
-      particlesRef.current.rotation.y = t * 0.08;
-      particlesRef.current.rotation.z = t * 0.05;
+      particlesRef.current.rotation.y = elapsedTime * 0.08;
+      particlesRef.current.rotation.z = elapsedTime * 0.05;
     }
   });
 
   return (
     <group ref={groupRef} position={[3, 0, -2]}>
-      {/* Main wireframe icosahedron */}
       <mesh ref={icoRef}>
         <icosahedronGeometry args={[1.8, 1]} />
         <meshBasicMaterial
@@ -72,7 +62,6 @@ export function HeroGeometry() {
         />
       </mesh>
 
-      {/* Inner glowing sphere */}
       <mesh>
         <sphereGeometry args={[0.8, 32, 32]} />
         <meshBasicMaterial
@@ -82,7 +71,6 @@ export function HeroGeometry() {
         />
       </mesh>
 
-      {/* Orbiting particles */}
       <points ref={particlesRef}>
         <bufferGeometry>
           <bufferAttribute
@@ -100,7 +88,6 @@ export function HeroGeometry() {
         />
       </points>
 
-      {/* Outer ring */}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[2.8, 0.01, 16, 100]} />
         <meshBasicMaterial color="#915EFF" transparent opacity={0.3} />

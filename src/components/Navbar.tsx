@@ -3,8 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Moon, Sun, Menu, X } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { cn } from '../lib/utils';
+import { SPRING_EASING } from '../lib/animations';
 
-const navItems = [
+interface NavItem {
+  name: string;
+  href: string;
+}
+
+const navItems: NavItem[] = [
   { name: 'Home', href: '#home' },
   { name: 'About', href: '#about' },
   { name: 'Experience', href: '#experience' },
@@ -23,12 +29,12 @@ export function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
-      const sections = navItems.map((item) => item.href.substring(1));
-      const scrollPosition = window.scrollY + 150;
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(sections[i]);
+      const sectionIds = navItems.map((item) => item.href.substring(1));
+      const currentScrollPosition = window.scrollY + 150;
+      for (let index = sectionIds.length - 1; index >= 0; index--) {
+        const sectionElement = document.getElementById(sectionIds[index]);
+        if (sectionElement && sectionElement.offsetTop <= currentScrollPosition) {
+          setActiveSection(sectionIds[index]);
           break;
         }
       }
@@ -38,9 +44,9 @@ export function Navbar() {
   }, []);
 
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    const targetElement = document.querySelector(href);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: 'smooth' });
       setIsMobileMenuOpen(false);
     }
   };
@@ -55,7 +61,6 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto px-[5.5vw] flex items-center justify-between">
-        {/* Brand — italic serif like reference */}
         <button
           onClick={() => scrollToSection('#home')}
           className="group cursor-pointer flex-shrink-0"
@@ -76,7 +81,6 @@ export function Navbar() {
           </span>
         </button>
 
-        {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-[clamp(1.2rem,2.7vw,3rem)]">
           {navItems.map((item) => {
             const isActive = activeSection === item.href.substring(1);
@@ -94,7 +98,6 @@ export function Navbar() {
                 style={{ fontFamily: 'Manrope, system-ui, sans-serif' }}
               >
                 {item.name}
-                {/* Active underline glow — reference style */}
                 {isActive && (
                   <motion.div
                     layoutId="nav-active-indicator"
@@ -111,9 +114,7 @@ export function Navbar() {
           })}
         </div>
 
-        {/* Desktop Actions */}
         <div className="hidden lg:flex items-center gap-4">
-          {/* Theme toggle */}
           <button
             onClick={toggleTheme}
             className={cn(
@@ -131,7 +132,6 @@ export function Navbar() {
             )}
           </button>
 
-          {/* Hire Me — pill border CTA matching reference */}
           <button
             onClick={() => scrollToSection('#contact')}
             className="btn-pill-outline cursor-pointer flex items-center gap-2 px-5 py-2 text-[0.78rem] font-medium"
@@ -142,7 +142,6 @@ export function Navbar() {
           </button>
         </div>
 
-        {/* Mobile triggers */}
         <div className="flex lg:hidden items-center gap-2">
           <button
             onClick={toggleTheme}
@@ -165,14 +164,13 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
+            transition={{ duration: 0.25, ease: SPRING_EASING }}
             className="lg:hidden mx-4 mt-3 p-4 glass-panel rounded-2xl border border-white/[0.08] shadow-2xl space-y-1"
           >
             {navItems.map((item) => {

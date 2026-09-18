@@ -1,15 +1,10 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-/**
- * Premium loading screen displayed while Three.js assets initialize.
- * Fades out smoothly after a minimum display time.
- */
 export function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Minimum display time for the loading animation
     const timer = setTimeout(() => setIsLoading(false), 1800);
     return () => clearTimeout(timer);
   }, []);
@@ -23,7 +18,6 @@ export function LoadingScreen() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: 'easeInOut' }}
         >
-          {/* Logo / Name */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -35,7 +29,6 @@ export function LoadingScreen() {
             </span>
           </motion.div>
 
-          {/* Loading bar */}
           <div className="w-48 h-1 bg-white/10 rounded-full overflow-hidden">
             <motion.div
               className="h-full loading-gradient rounded-full"
@@ -45,14 +38,13 @@ export function LoadingScreen() {
             />
           </div>
 
-          {/* Loading text */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
             className="mt-4 text-xs text-white/40 font-mono tracking-wider"
           >
-            Initializing 3D experience...
+            Initializing experience...
           </motion.p>
         </motion.div>
       )}

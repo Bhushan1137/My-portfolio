@@ -2,32 +2,22 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { Trophy, Zap, ShieldCheck, Rocket, CheckCircle, Code } from 'lucide-react';
-
-const SPRING = [0.22, 1, 0.36, 1] as const;
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 32 },
-  show: (delay: number = 0) => ({
-    opacity: 1, y: 0,
-    transition: { duration: 0.9, ease: SPRING, delay },
-  }),
-};
-
-const staggerContainer: Variants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.1 } },
-};
-
-const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: SPRING } },
-};
+import { SectionHeader } from '../ui/SectionHeader';
+import { SPRING_EASING, fadeUpVariants } from '../../lib/animations';
 
 interface MetricItem {
   number: string;
   label: string;
   description: string;
   icon: typeof Trophy;
+}
+
+interface MilestoneHighlight {
+  title: string;
+  subtitle: string;
+  description: string;
+  badge: string;
+  index: string;
 }
 
 const keyMetrics: MetricItem[] = [
@@ -57,7 +47,7 @@ const keyMetrics: MetricItem[] = [
   },
 ];
 
-const highlights = [
+const milestoneHighlights: MilestoneHighlight[] = [
   {
     title: 'Multi-Channel AI Automation Architecture',
     subtitle: 'Next.js 14, React Query',
@@ -81,6 +71,16 @@ const highlights = [
   },
 ];
 
+const staggerContainerVariants: Variants = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { staggerChildren: 0.1 } },
+};
+
+const staggerItemVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: SPRING_EASING } },
+};
+
 export function Achievements() {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: '-100px' });
@@ -88,39 +88,24 @@ export function Achievements() {
   return (
     <section id="achievements" className="py-24 sm:py-28 lg:py-36 relative overflow-hidden section-container">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={containerRef}>
+        <SectionHeader
+          eyebrow="Key Accomplishments"
+          title="Highlights &"
+          highlight="Milestones"
+          description="Quantifiable engineering outcomes, core technical milestones, and continuous professional excellence."
+        />
 
-        {/* Header */}
         <motion.div
-          custom={0}
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="mb-20 text-center"
-        >
-          <p className="eyebrow-label mb-6">Key Accomplishments</p>
-          <h2 className="section-title text-foreground dark:text-[#eef0f8]">
-            Highlights & <em>Milestones</em>
-          </h2>
-          <div className="w-16 h-px mt-6 mx-auto" style={{ background: 'linear-gradient(90deg, transparent, #7a87ff, transparent)' }} />
-          <p className="section-description mt-6">
-            Quantifiable engineering outcomes, core technical milestones, and continuous professional excellence.
-          </p>
-        </motion.div>
-
-        {/* Metrics */}
-        <motion.div
-          variants={staggerContainer}
+          variants={staggerContainerVariants}
           initial="hidden"
           animate={isInView ? 'show' : 'hidden'}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-16"
         >
-          {keyMetrics.map((metric, idx) => {
+          {keyMetrics.map((metric, index) => {
             const Icon = metric.icon;
             return (
-              <motion.div key={idx} variants={staggerItem}>
+              <motion.div key={index} variants={staggerItemVariants}>
                 <div className="glass-panel rounded-2xl p-6 h-full glow-card text-center relative overflow-hidden group">
-                  {/* Top gradient bar */}
                   <div
                     className="h-1 absolute top-0 left-0 right-0"
                     style={{ background: 'linear-gradient(90deg, #4f5fff, #7a87ff, #8db6ff)' }}
@@ -166,7 +151,12 @@ export function Achievements() {
                   </h3>
 
                   <p
-                    style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '0.8rem', color: '#8f96b1', lineHeight: 1.6 }}
+                    style={{
+                      fontFamily: 'Manrope, system-ui, sans-serif',
+                      fontSize: '0.8rem',
+                      color: '#8f96b1',
+                      lineHeight: 1.6,
+                    }}
                   >
                     {metric.description}
                   </p>
@@ -176,21 +166,20 @@ export function Achievements() {
           })}
         </motion.div>
 
-        {/* Highlights — reference capability-list style */}
         <motion.div
           custom={0.2}
-          variants={fadeUp}
+          variants={fadeUpVariants}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
           className="max-w-6xl mx-auto"
         >
           <div style={{ borderTop: '1px solid rgba(190,202,255,0.2)' }}>
-            {highlights.map((item, index) => (
+            {milestoneHighlights.map((item, index) => (
               <motion.div
                 key={index}
                 custom={index * 0.08}
-                variants={fadeUp}
+                variants={fadeUpVariants}
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true }}
@@ -200,14 +189,18 @@ export function Achievements() {
                   gridTemplateColumns: '70px 1fr 1.1fr',
                 }}
               >
-                {/* Index */}
                 <span
-                  style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', fontWeight: 500, color: '#737da9', letterSpacing: '0.12em' }}
+                  style={{
+                    fontFamily: 'DM Mono, monospace',
+                    fontSize: '11px',
+                    fontWeight: 500,
+                    color: '#737da9',
+                    letterSpacing: '0.12em',
+                  }}
                 >
                   {item.index}
                 </span>
 
-                {/* Title + subtitle */}
                 <div>
                   <span
                     className="inline-block mb-2 px-2.5 py-1 rounded-full"
@@ -237,22 +230,41 @@ export function Achievements() {
                     {item.title}
                   </h4>
                   <div
-                    style={{ fontFamily: 'DM Mono, monospace', fontSize: '10px', fontWeight: 500, color: '#7a87ff', marginTop: '0.35rem', letterSpacing: '0.06em' }}
+                    style={{
+                      fontFamily: 'DM Mono, monospace',
+                      fontSize: '10px',
+                      fontWeight: 500,
+                      color: '#7a87ff',
+                      marginTop: '0.35rem',
+                      letterSpacing: '0.06em',
+                    }}
                   >
                     {item.subtitle}
                   </div>
                 </div>
 
-                {/* Description */}
                 <div>
                   <p
-                    style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '0.88rem', color: '#858da9', lineHeight: 1.6, margin: 0 }}
+                    style={{
+                      fontFamily: 'Manrope, system-ui, sans-serif',
+                      fontSize: '0.88rem',
+                      color: '#858da9',
+                      lineHeight: 1.6,
+                      margin: 0,
+                    }}
                   >
                     {item.description}
                   </p>
                   <div
                     className="mt-3 flex items-center gap-2"
-                    style={{ fontFamily: 'DM Mono, monospace', fontSize: '9px', fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#52d699' }}
+                    style={{
+                      fontFamily: 'DM Mono, monospace',
+                      fontSize: '9px',
+                      fontWeight: 500,
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                      color: '#52d699',
+                    }}
                   >
                     <CheckCircle className="w-3.5 h-3.5" />
                     Verified Production Competency
@@ -262,7 +274,6 @@ export function Achievements() {
             ))}
           </div>
         </motion.div>
-
       </div>
     </section>
   );

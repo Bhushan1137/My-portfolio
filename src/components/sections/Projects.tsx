@@ -1,22 +1,13 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import type { Variants } from 'framer-motion';
 import { ExternalLink, Github, FolderGit2, Sparkles } from 'lucide-react';
 import { TechBadge } from '../ui/TechBadge';
+import { SectionHeader } from '../ui/SectionHeader';
+import { SPRING_EASING, fadeUpVariants } from '../../lib/animations';
 
-const SPRING = [0.22, 1, 0.36, 1] as const;
+type ProjectCategory = 'All' | 'Live Project' | 'Full Stack' | 'Frontend';
 
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 32 },
-  show: (delay: number = 0) => ({
-    opacity: 1, y: 0,
-    transition: { duration: 0.9, ease: SPRING, delay },
-  }),
-};
-
-type Category = 'All' | 'Live Project' | 'Full Stack' | 'Frontend';
-
-interface Project {
+interface ProjectItem {
   title: string;
   index: string;
   category: 'Live Project' | 'Full Stack' | 'Frontend';
@@ -28,7 +19,7 @@ interface Project {
   demo?: string;
 }
 
-const projects: Project[] = [
+const portfolioProjects: ProjectItem[] = [
   {
     title: 'DuoChat – AI Automation Platform',
     index: '01',
@@ -105,10 +96,12 @@ const projects: Project[] = [
   },
 ];
 
-export function Projects() {
-  const [activeFilter, setActiveFilter] = useState<Category>('All');
+const categoryFilters: ProjectCategory[] = ['All', 'Live Project', 'Full Stack', 'Frontend'];
 
-  const filteredProjects = projects.filter((project) => {
+export function Projects() {
+  const [activeFilter, setActiveFilter] = useState<ProjectCategory>('All');
+
+  const filteredProjects = portfolioProjects.filter((project) => {
     if (activeFilter === 'All') return true;
     if (activeFilter === 'Live Project') return project.isLiveProject;
     return project.category === activeFilter;
@@ -117,36 +110,22 @@ export function Projects() {
   return (
     <section id="projects" className="py-24 sm:py-28 lg:py-36 relative overflow-hidden section-container">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <SectionHeader
+          eyebrow="Featured Portfolio"
+          title="Projects &"
+          highlight="Live Work"
+          description="Showcase of enterprise client platforms, AI automation platforms, and full-stack personal applications."
+        />
 
-        {/* Header */}
-        <motion.div
-          custom={0}
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="mb-16 text-center"
-        >
-          <p className="eyebrow-label mb-6">Featured Portfolio</p>
-          <h2 className="section-title text-foreground dark:text-[#eef0f8]">
-            Projects & <em>Live Work</em>
-          </h2>
-          <div className="w-16 h-px mt-6 mx-auto" style={{ background: 'linear-gradient(90deg, transparent, #7a87ff, transparent)' }} />
-          <p className="section-description mt-6">
-            Showcase of enterprise client platforms, AI automation platforms, and full-stack personal applications.
-          </p>
-        </motion.div>
-
-        {/* Filter pills */}
         <motion.div
           custom={0.1}
-          variants={fadeUp}
+          variants={fadeUpVariants}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
           className="flex flex-wrap items-center justify-center gap-2 mb-14"
         >
-          {(['All', 'Live Project', 'Full Stack', 'Frontend'] as Category[]).map((category) => (
+          {categoryFilters.map((category) => (
             <button
               key={category}
               onClick={() => setActiveFilter(category)}
@@ -170,13 +149,14 @@ export function Projects() {
                 boxShadow: activeFilter === category ? '0 0 18px rgba(122,135,255,0.2)' : 'none',
               }}
             >
-              {category === 'Live Project' && <Sparkles className="w-3 h-3 inline mr-1.5" style={{ color: '#fbbf24' }} />}
+              {category === 'Live Project' && (
+                <Sparkles className="w-3 h-3 inline mr-1.5" style={{ color: '#fbbf24' }} />
+              )}
               {category}
             </button>
           ))}
         </motion.div>
 
-        {/* Project Cards */}
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           <AnimatePresence>
             {filteredProjects.map((project, index) => (
@@ -186,7 +166,7 @@ export function Projects() {
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.4, ease: SPRING, delay: index * 0.06 }}
+                transition={{ duration: 0.4, ease: SPRING_EASING, delay: index * 0.06 }}
                 className={project.isLiveProject ? 'md:col-span-2' : ''}
               >
                 <div
@@ -200,7 +180,6 @@ export function Projects() {
                       : 'none',
                   }}
                 >
-                  {/* Gradient top accent */}
                   <div
                     className="h-1"
                     style={{
@@ -210,7 +189,6 @@ export function Projects() {
                     }}
                   />
 
-                  {/* Live badge */}
                   {project.isLiveProject && (
                     <div
                       className="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full z-10"
@@ -225,23 +203,36 @@ export function Projects() {
                         border: '1px solid rgba(245,158,11,0.3)',
                       }}
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block" style={{ boxShadow: '0 0 6px rgba(251,191,36,0.8)' }} />
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block"
+                        style={{ boxShadow: '0 0 6px rgba(251,191,36,0.8)' }}
+                      />
                       Client Live
                     </div>
                   )}
 
-                  {/* Content */}
                   <div className="p-6 sm:p-8 flex-grow">
-                    {/* Project index + category */}
                     <div className="flex items-center gap-3 mb-3">
                       <span
-                        style={{ fontFamily: 'DM Mono, monospace', fontSize: '10px', color: '#737da9', letterSpacing: '0.14em' }}
+                        style={{
+                          fontFamily: 'DM Mono, monospace',
+                          fontSize: '10px',
+                          color: '#737da9',
+                          letterSpacing: '0.14em',
+                        }}
                       >
                         {project.index}
                       </span>
                       <span
                         className="flex items-center gap-1.5"
-                        style={{ fontFamily: 'DM Mono, monospace', fontSize: '10px', fontWeight: 500, color: '#8db6ff', letterSpacing: '0.18em', textTransform: 'uppercase' }}
+                        style={{
+                          fontFamily: 'DM Mono, monospace',
+                          fontSize: '10px',
+                          fontWeight: 500,
+                          color: '#8db6ff',
+                          letterSpacing: '0.18em',
+                          textTransform: 'uppercase',
+                        }}
                       >
                         <FolderGit2 className="w-3.5 h-3.5" />
                         {project.category}
@@ -264,35 +255,59 @@ export function Projects() {
 
                     <p
                       className="mb-5"
-                      style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '0.88rem', color: '#aeb3c8', lineHeight: 1.65 }}
+                      style={{
+                        fontFamily: 'Manrope, system-ui, sans-serif',
+                        fontSize: '0.88rem',
+                        color: '#aeb3c8',
+                        lineHeight: 1.65,
+                      }}
                     >
                       {project.description}
                     </p>
 
-                    {/* Highlights */}
                     <ul className="space-y-2 mb-5">
-                      {project.highlights.map((h, hIdx) => (
-                        <li key={hIdx} className="flex items-start">
-                          <span style={{ color: '#7a87ff', fontFamily: 'DM Mono, monospace', marginRight: '0.6rem', marginTop: '0.05rem' }}>↳</span>
-                          <span style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '0.82rem', color: '#b4b9cf', lineHeight: 1.55 }}>
-                            {h}
+                      {project.highlights.map((highlight, highlightIndex) => (
+                        <li key={highlightIndex} className="flex items-start">
+                          <span
+                            style={{
+                              color: '#7a87ff',
+                              fontFamily: 'DM Mono, monospace',
+                              marginRight: '0.6rem',
+                              marginTop: '0.05rem',
+                            }}
+                          >
+                            ↳
+                          </span>
+                          <span
+                            style={{
+                              fontFamily: 'Manrope, system-ui, sans-serif',
+                              fontSize: '0.82rem',
+                              color: '#b4b9cf',
+                              lineHeight: 1.55,
+                            }}
+                          >
+                            {highlight}
                           </span>
                         </li>
                       ))}
                     </ul>
 
-                    {/* Tech tokens */}
-                    <div className="flex flex-wrap gap-2 pt-3" style={{ borderTop: '1px solid rgba(190,202,255,0.08)' }}>
-                      {project.technologies.map((tech, techIndex) => (
-                        <TechBadge key={techIndex} name={tech} />
+                    <div
+                      className="flex flex-wrap gap-2 pt-3"
+                      style={{ borderTop: '1px solid rgba(190,202,255,0.08)' }}
+                    >
+                      {project.technologies.map((technology, techIndex) => (
+                        <TechBadge key={techIndex} name={technology} />
                       ))}
                     </div>
                   </div>
 
-                  {/* Card footer */}
                   <div
                     className="px-6 sm:px-8 py-4 flex flex-wrap gap-3"
-                    style={{ borderTop: '1px solid rgba(190,202,255,0.08)', background: 'rgba(5,8,23,0.3)' }}
+                    style={{
+                      borderTop: '1px solid rgba(190,202,255,0.08)',
+                      background: 'rgba(5,8,23,0.3)',
+                    }}
                   >
                     {project.github && (
                       <button

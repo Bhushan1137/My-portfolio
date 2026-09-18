@@ -5,34 +5,30 @@ import * as THREE from 'three';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
 import { useTheme } from '../../contexts/ThemeContext';
 
-/**
- * Ambient star-like particles that fill the background.
- * Uses Drei Points for performance (instanced rendering).
- */
 export function StarsBackground() {
-  const ref = useRef<THREE.Points>(null);
+  const pointsRef = useRef<THREE.Points>(null);
   const { progress } = useScrollProgress();
   const { theme } = useTheme();
 
-  const positions = useMemo(() => {
-    const pos = new Float32Array(3000 * 3);
-    for (let i = 0; i < 3000; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 50;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 50;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 50;
+  const starPositions = useMemo(() => {
+    const starCount = 3000;
+    const positions = new Float32Array(starCount * 3);
+    for (let index = 0; index < starCount; index++) {
+      positions[index * 3] = (Math.random() - 0.5) * 50;
+      positions[index * 3 + 1] = (Math.random() - 0.5) * 50;
+      positions[index * 3 + 2] = (Math.random() - 0.5) * 50;
     }
-    return pos;
+    return positions;
   }, []);
 
   useFrame((_state, delta) => {
-    if (ref.current) {
-      ref.current.rotation.x += delta * 0.02;
-      ref.current.rotation.y += delta * 0.015;
+    if (pointsRef.current) {
+      pointsRef.current.rotation.x += delta * 0.02;
+      pointsRef.current.rotation.y += delta * 0.015;
     }
   });
 
-  // Color shifts based on scroll: violet → cyan → pink
-  const color = useMemo(() => {
+  const starColor = useMemo(() => {
     if (theme === 'light') {
       return '#6366F1';
     }
@@ -42,10 +38,10 @@ export function StarsBackground() {
   }, [progress, theme]);
 
   return (
-    <Points ref={ref} positions={positions} stride={3} frustumCulled={false}>
+    <Points ref={pointsRef} positions={starPositions} stride={3} frustumCulled={false}>
       <PointMaterial
         transparent
-        color={color}
+        color={starColor}
         size={0.035}
         sizeAttenuation
         depthWrite={false}

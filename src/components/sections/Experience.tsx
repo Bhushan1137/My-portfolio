@@ -1,20 +1,20 @@
 import { motion } from 'framer-motion';
-import type { Variants } from 'framer-motion';
 import { Briefcase, Calendar, MapPin, Building2, CheckCircle2 } from 'lucide-react';
 import { TechBadge } from '../ui/TechBadge';
+import { SectionHeader } from '../ui/SectionHeader';
+import { fadeUpVariants } from '../../lib/animations';
 
-const SPRING = [0.22, 1, 0.36, 1] as const;
+interface ExperienceItem {
+  role: string;
+  company: string;
+  location: string;
+  period: string;
+  type: string;
+  description: string[];
+  tech: string[];
+}
 
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 32 },
-  show: (delay: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: SPRING, delay },
-  }),
-};
-
-const experiences = [
+const experiences: ExperienceItem[] = [
   {
     role: 'Software Developer – SDE I',
     company: 'Pixel Technologies Pvt Ltd',
@@ -53,44 +53,32 @@ export function Experience() {
   return (
     <section id="experience" className="py-24 sm:py-28 lg:py-36 relative overflow-hidden section-container">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* Header */}
-        <motion.div
-          custom={0}
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="mb-20 text-center"
-        >
-          <p className="eyebrow-label mb-6">Career Path</p>
-          <h2 className="section-title text-foreground dark:text-[#eef0f8]">
-            Work <em>Experience</em>
-          </h2>
-          <div className="w-16 h-px mt-6 mx-auto" style={{ background: 'linear-gradient(90deg, transparent, #7a87ff, transparent)' }} />
-          <p className="section-description mt-6">
-            Hands-on professional engineering experience delivering production web applications and CMS-backed scalable platforms.
-          </p>
-        </motion.div>
+        <SectionHeader
+          eyebrow="Career Path"
+          title="Work"
+          highlight="Experience"
+          description="Hands-on professional engineering experience delivering production web applications and CMS-backed scalable platforms."
+        />
 
         <div className="max-w-4xl mx-auto relative">
-          {/* Timeline bar */}
           <div className="hidden md:block absolute left-8 top-0 bottom-0 w-px">
-            <div className="w-full h-full" style={{ background: 'linear-gradient(to bottom, #7a87ff, rgba(122,135,255,0.1))' }} />
+            <div
+              className="w-full h-full"
+              style={{ background: 'linear-gradient(to bottom, #7a87ff, rgba(122,135,255,0.1))' }}
+            />
           </div>
 
           <div className="space-y-10">
-            {experiences.map((exp, index) => (
+            {experiences.map((item, index) => (
               <motion.div
                 key={index}
                 custom={index * 0.12}
-                variants={fadeUp}
+                variants={fadeUpVariants}
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true }}
                 className="relative pl-0 md:pl-16"
               >
-                {/* Timeline node */}
                 <div
                   className="hidden md:flex absolute left-8 top-6 -translate-x-1/2 w-8 h-8 rounded-full items-center justify-center"
                   style={{
@@ -102,13 +90,13 @@ export function Experience() {
                   <Briefcase className="w-3.5 h-3.5 text-white" />
                 </div>
 
-                {/* Card */}
                 <div className="glass-panel rounded-2xl overflow-hidden glow-card group">
-                  {/* Gradient accent bar */}
-                  <div className="h-1" style={{ background: 'linear-gradient(90deg, #4f5fff, #7a87ff, #8db6ff)' }} />
+                  <div
+                    className="h-1"
+                    style={{ background: 'linear-gradient(90deg, #4f5fff, #7a87ff, #8db6ff)' }}
+                  />
 
                   <div className="p-6 sm:p-8">
-                    {/* Card header */}
                     <div
                       className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4"
                       style={{ borderBottom: '1px solid rgba(190,202,255,0.1)' }}
@@ -127,7 +115,7 @@ export function Experience() {
                             border: '1px solid rgba(190,202,255,0.18)',
                           }}
                         >
-                          {exp.type}
+                          {item.type}
                         </span>
                         <h3
                           className="group-hover:text-[#8db6ff] transition-colors"
@@ -140,22 +128,34 @@ export function Experience() {
                             margin: 0,
                           }}
                         >
-                          {exp.role}
+                          {item.role}
                         </h3>
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5">
                           <span
                             className="flex items-center"
-                            style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', fontWeight: 500, color: '#8790b4', letterSpacing: '0.08em' }}
+                            style={{
+                              fontFamily: 'DM Mono, monospace',
+                              fontSize: '11px',
+                              fontWeight: 500,
+                              color: '#8790b4',
+                              letterSpacing: '0.08em',
+                            }}
                           >
                             <Building2 className="w-3.5 h-3.5 mr-1.5" style={{ color: '#9faeff' }} />
-                            {exp.company}
+                            {item.company}
                           </span>
                           <span
                             className="flex items-center"
-                            style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', fontWeight: 500, color: '#737da9', letterSpacing: '0.06em' }}
+                            style={{
+                              fontFamily: 'DM Mono, monospace',
+                              fontSize: '11px',
+                              fontWeight: 500,
+                              color: '#737da9',
+                              letterSpacing: '0.06em',
+                            }}
                           >
                             <MapPin className="w-3 h-3 mr-1" />
-                            {exp.location}
+                            {item.location}
                           </span>
                         </div>
                       </div>
@@ -173,20 +173,24 @@ export function Experience() {
                         }}
                       >
                         <Calendar className="w-3.5 h-3.5 mr-1.5" />
-                        {exp.period}
+                        {item.period}
                       </div>
                     </div>
 
-                    {/* Bullets */}
                     <ul className="space-y-2.5 mb-6">
-                      {exp.description.map((point, pIdx) => (
-                        <li key={pIdx} className="flex items-start">
+                      {item.description.map((point, pointIndex) => (
+                        <li key={pointIndex} className="flex items-start">
                           <CheckCircle2
                             className="w-4 h-4 shrink-0 mr-2.5 mt-0.5"
                             style={{ color: '#7a87ff' }}
                           />
                           <span
-                            style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '0.88rem', color: '#b4b9cf', lineHeight: 1.6 }}
+                            style={{
+                              fontFamily: 'Manrope, system-ui, sans-serif',
+                              fontSize: '0.88rem',
+                              color: '#b4b9cf',
+                              lineHeight: 1.6,
+                            }}
                           >
                             {point}
                           </span>
@@ -194,10 +198,12 @@ export function Experience() {
                       ))}
                     </ul>
 
-                    {/* Tech pills */}
-                    <div className="flex flex-wrap gap-2 pt-3" style={{ borderTop: '1px solid rgba(190,202,255,0.08)' }}>
-                      {exp.tech.map((t, tIdx) => (
-                        <TechBadge key={tIdx} name={t} />
+                    <div
+                      className="flex flex-wrap gap-2 pt-3"
+                      style={{ borderTop: '1px solid rgba(190,202,255,0.08)' }}
+                    >
+                      {item.tech.map((technology, techIndex) => (
+                        <TechBadge key={techIndex} name={technology} />
                       ))}
                     </div>
                   </div>
